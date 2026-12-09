@@ -1,0 +1,122 @@
+/* ==========================================================================
+   7.3  Side navigation with smooth scrolling  —  side-navigation.css
+   A fixed 200px menu, vertically centred, next to a scrolling article column.
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling for every anchor on the page */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #eef2f4;
+  color: #26343d;
+  line-height: 1.65;
+}
+
+/* Fixed vertical menu */
+.side-nav {
+  position: fixed;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+  width: 200px;
+  padding: 18px 0;
+  border-radius: 8px;
+  background: #333333;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.side-nav h2 {
+  margin: 0 0 10px;
+  padding: 0 18px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9fb0ba;
+}
+
+.side-nav a {
+  display: block;
+  padding: 11px 18px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  background: #444444;
+  border-bottom: 1px solid #333333;
+  transition: background 0.2s ease, padding-left 0.2s ease;
+}
+
+.side-nav a:hover {
+  background: #555555;
+  padding-left: 24px;
+}
+
+/* Reserve room for the fixed menu */
+.content {
+  margin-left: 220px;
+  padding: 40px 40px 60px 20px;
+  max-width: 760px;
+}
+
+section {
+  background: #f4f4f4;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  /* Leave a little room above the heading when the browser scrolls to it */
+  scroll-margin-top: 24px;
+}
+
+section h1,
+section h2 {
+  margin-top: 0;
+  color: #16323f;
+}
+
+section h1 {
+  font-size: 26px;
+}
+
+section h2 {
+  font-size: 21px;
+}
+
+/* Small screens: the menu becomes a horizontal bar at the top */
+@media (max-width: 768px) {
+  .side-nav {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    transform: none;
+    display: flex;
+    gap: 0;
+    padding: 0;
+    border-radius: 0;
+    overflow-x: auto;
+  }
+
+  .side-nav h2 {
+    display: none;
+  }
+
+  .side-nav a {
+    flex: 1 0 auto;
+    text-align: center;
+    border-bottom: none;
+    border-right: 1px solid #333333;
+  }
+
+  .content {
+    margin-left: 0;
+    padding: 76px 18px 40px;
+  }
+}

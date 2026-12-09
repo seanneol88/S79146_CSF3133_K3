@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.3 &middot; Side Navigation with Smooth Scrolling</title>
+  <link rel="stylesheet" href="side-navigation.css">
+</head>
+<body>
+
+  <!-- Section 7.3: fixed vertical menu on the left, smooth anchor scrolling -->
+  <nav class="side-nav">
+    <h2>Contents</h2>
+    <a href="#section1">Introduction</a>
+    <a href="#section2">Layout</a>
+    <a href="#section3">Colour</a>
+    <a href="#section4">Typography</a>
+  </nav>
+
+  <div class="content">
+    <section id="section1">
+      <h1>Introduction</h1>
+      <p>
+        This page keeps its menu pinned to the left-hand edge of the window while
+        the articles scroll past underneath. Each link is a plain anchor, so the
+        browser jumps to the matching <code>id</code> &mdash; and because
+        <code>html</code> has <code>scroll-behavior: smooth</code>, the jump
+        glides instead of teleporting.
+      </p>
+    </section>
+
+    <section id="section2">
+      <h2>Layout</h2>
+      <p>
+        The menu is <code>position: fixed</code> with
+        <code>top: 50%</code> and <code>transform: translateY(-50%)</code>, so it
+        stays vertically centred however tall the page grows. The content column
+        carries a <code>margin-left</code> wide enough to clear it.
+      </p>
+      <p>
+        Fixed positioning takes the element out of the normal flow, which is why
+        the margin is needed &mdash; without it the text would slide underneath
+        the menu.
+      </p>
+    </section>
+
+    <section id="section3">
+      <h2>Colour</h2>
+      <p>
+        A dark charcoal menu against pale grey cards keeps the contrast high
+        enough to read comfortably, and the hover state lightens each link so the
+        pointer always knows where it is.
+      </p>
+    </section>
+
+    <section id="section4">
+      <h2>Typography</h2>
+      <p>
+        One sans-serif family, a generous line height and a heading scale of
+        three steps is usually enough. Anything more and the reader stops
+        noticing the words and starts noticing the fonts.
+      </p>
+    </section>
+  </div>
+
+</body>
+</html>

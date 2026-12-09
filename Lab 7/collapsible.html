@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.7 &middot; Collapsible Sections</title>
+  <link rel="stylesheet" href="collapsible.css">
+</head>
+<body>
+
+  <h1>Frequently Asked Questions</h1>
+
+  <!-- Section 7.7: each section pairs a button with the content it reveals.
+       The handout's enhancement asks for several sections and a smooth
+       animation, so every button uses the same class and JS loops over them. -->
+  <div class="collapsible-group">
+
+    <div class="collapsible-section">
+      <button class="collapsible">Click to Expand/Collapse</button>
+      <div class="content">
+        <p>
+          A collapsible section keeps long copy out of the way until it is
+          wanted. The button toggles a class on the panel, and CSS animates the
+          panel's <code>max-height</code> from 0 to its natural height.
+        </p>
+      </div>
+    </div>
+
+    <div class="collapsible-section">
+      <button class="collapsible">Click to Expand/Collapse</button>
+      <div class="content">
+        <p>
+          Several panels can sit on one page because the script works from a
+          <code>querySelectorAll()</code> list and remembers which button was
+          clicked, so opening one leaves the others alone.
+        </p>
+      </div>
+    </div>
+
+    <div class="collapsible-section">
+      <button class="collapsible">Click to Expand/Collapse</button>
+      <div class="content">
+        <p>
+          The panel starts at <code>max-height: 0</code> with the overflow
+          hidden, which is what makes the slide-down movement possible without
+          any JavaScript timers.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="collapsible.js"></script>
+</body>
+</html>
