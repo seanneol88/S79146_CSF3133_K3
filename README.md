@@ -257,9 +257,11 @@ S79146_CSF3133_K3/
 │   ├── lab7_ExerA.css
 │   ├── lab7_ExerA.html
 │   ├── lab7_ExerA.js
+│   ├── Lab7_ExerA_Submission.zip
 │   ├── lab7_ExerB.css
 │   ├── lab7_ExerB.html
 │   ├── lab7_ExerB.js
+│   ├── Lab7_ExerB_Submission.zip
 │   ├── Lab7_Project.zip
 │   ├── photo1.jpg
 │   ├── photo2.jpg
@@ -570,6 +572,10 @@ Opening `index.html` directly in a browser also works.
   `lab7_ExerB.css` / `lab7_ExerB.js`, which is why those names differ from the
   chapter demo's `styles.css`, `form-styles.css` and friends: each problem keeps
   its own prefix so the seven sheets can share one folder without colliding.
+- Both problems are also packaged for submission:
+  `Lab 7/Lab7_ExerA_Submission.zip` and `Lab 7/Lab7_ExerB_Submission.zip` each
+  hold a folder with the three named files and the images the page loads, so an
+  unzipped copy runs on its own.
 - The Lab 2 pages were copied back from the
   [University-Source-Code](https://github.com/seanneol88/University-Source-Code/tree/main/Lab%202%20Web%20Design)
   portfolio on 4 November 2026, so both repositories now carry the same files.

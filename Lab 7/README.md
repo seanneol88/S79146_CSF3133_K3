@@ -91,6 +91,19 @@ text and announces “Ready to submit!” at 100%.
 images. The pages in this directory are the copy the site links to; the zip is
 rebuilt from them whenever they change.
 
+### Submission bundles
+
+Each problem is also packaged exactly as the handout asks — the three files
+plus the images they need, so the pages work as soon as the folder is unzipped:
+
+| Archive | Contents |
+| --- | --- |
+| `Lab7_ExerA_Submission.zip` | `Lab7_ExerA/` — `lab7_ExerA.html`, `.css`, `.js`, `banner.jpg`, `photo1–3.jpg` |
+| `Lab7_ExerB_Submission.zip` | `Lab7_ExerB/` — `lab7_ExerB.html`, `.css`, `.js`, `kampusfit-banner.jpg`, `coach.jpg`, `join-bg.jpg` |
+
+The validation screenshots are the one part of the handout's submission list
+that comes from outside this repository, so they are filed as they arrive.
+
 ## Validation
 
 Checked on the published site:
