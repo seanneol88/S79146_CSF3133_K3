@@ -323,6 +323,16 @@ calculator has three results captured too - grade A in green, grade C in
 orange and grade F in red, each with the "Checked on" line and the four-row
 grade table.
 
+Lab 7 has no screenshots yet, because its pages went through the validators as
+text: all eight pages in `Lab 7/` return "No errors or warnings to show" from
+the W3C Nu checker, and all eight style sheets — `styles.css`,
+`form-styles.css`, `side-navigation.css`, `slideshow.css`,
+`profile-card.css`, `progress-bar.css`, `collapsible.css` and `lab7.css` —
+return "Congratulations! No Error Found" at CSS level 3. The first run flagged
+one warning on `form-on-image.html` and `profile-card.html` ("heading elements
+but none of them has a computed heading level of 1"), so each card title was
+promoted from `<h2>` to `<h1>`; the pages are clean after that change.
+
 Lab 5 is complete as well: `food validation.png` and `shop validation.png`
 for the markup (both "No errors or warnings to show"), and
 `food css validation.png` and `shop css validation.png` for the style sheets
