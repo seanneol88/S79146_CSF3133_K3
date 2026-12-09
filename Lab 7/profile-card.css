@@ -38,7 +38,7 @@ body {
   box-shadow: 0 4px 12px rgba(20, 40, 50, 0.15);
 }
 
-.profile-card h2 {
+.profile-card h1 {
   margin: 16px 0 4px;
   font-size: 21px;
   color: #1d2b33;

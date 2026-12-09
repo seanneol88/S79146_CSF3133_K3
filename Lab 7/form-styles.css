@@ -32,10 +32,11 @@ body {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
-.form-container h2 {
+.form-container h1 {
   margin: 0 0 18px;
   text-align: center;
   font-size: 22px;
+  line-height: 1.3;
   color: #23303a;
 }
 
