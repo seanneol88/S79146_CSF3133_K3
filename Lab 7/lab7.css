@@ -129,7 +129,10 @@ code {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  max-width: 88%;
+  /* a fixed share of the hero, so the caption cannot shrink to the 50%
+     of the container that absolute positioning leaves available */
+  width: 86%;
+  max-width: 640px;
   padding: 18px 28px;
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.5);
