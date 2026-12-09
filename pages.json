@@ -49,6 +49,20 @@
         "lab6_ExerA.html",
         "grade.html"
       ]
+    },
+    "Lab 7": {
+      "title": "Lab 7 — HTML, CSS and JavaScript",
+      "description": "The dynamic-elements chapter built one component at a time — text over a transparent image, a form on a background picture, a fixed side menu with smooth scrolling, an automatic slideshow, a profile card, a progress bar and a collapsible FAQ — then Lab Exercise 7's one-page portfolio, which assembles all seven in a single responsive page (`index.html`, `lab7.css`, `lab7.js`).",
+      "order": [
+        "transparent-image-text.html",
+        "form-on-image.html",
+        "side-navigation.html",
+        "slideshow.html",
+        "profile-card.html",
+        "progress-bar.html",
+        "collapsible.html",
+        "index.html"
+      ]
     }
   },
   "gallery": {
@@ -320,6 +334,46 @@
       "tag": "Problem B",
       "title": "Student Grade Calculator — Debug & Extend",
       "description": "Thirteen errors in the supplied `grade.html` and `grade.js` listed with file and line number, then fixed and extended: empty-mark check, colour by grade, a Random Mark button, the date and time of the check, and a `grade.css` sheet."
+    },
+    "Lab 7/transparent-image-text.html": {
+      "tag": "7.1",
+      "title": "Text Over a Transparent Image",
+      "description": "A photograph with a translucent caption pinned to its centre: `position: relative` on the wrapper, `position: absolute` plus `translate(-50%, -50%)` on the text, `rgba(0, 0, 0, 0.5)` behind it. Styling lives in `styles.css`."
+    },
+    "Lab 7/form-on-image.html": {
+      "tag": "7.2",
+      "title": "Form on an Image",
+      "description": "A login card floating over a background photograph — `background-image.jpg` on the body, a 90%-opaque white form container, full-width fields with `required`, a green button that darkens on hover, and a media query that widens the card to 90% under 768px. Styling lives in `form-styles.css`."
+    },
+    "Lab 7/side-navigation.html": {
+      "tag": "7.3",
+      "title": "Side Navigation",
+      "description": "A 200px menu fixed to the left edge and vertically centred with `translateY(-50%)`, four anchor links into four content cards, and `scroll-behavior: smooth` so each jump glides. Styling lives in `side-navigation.css`."
+    },
+    "Lab 7/slideshow.html": {
+      "tag": "7.4",
+      "title": "Image Slideshow",
+      "description": "Three photographs that swap every three seconds: `slideshow.js` hides all the slides, increments an index, wraps it at the end of the list and calls itself again through `setTimeout`, while a CSS `fadeEffect` animation fades each new slide in."
+    },
+    "Lab 7/profile-card.html": {
+      "tag": "7.5",
+      "title": "Profile Card",
+      "description": "A 300px card with a circular portrait, name, professional title, a short education note, four Font Awesome social links that lift on hover and a black contact button that lightens to `#333`. Styling lives in `profile-card.css`."
+    },
+    "Lab 7/progress-bar.html": {
+      "tag": "7.6",
+      "title": "Progress Bar",
+      "description": "A grey track with a green fill that grows by 10% per click through `style.width`, animates over 0.4s, stops dead at 100% and then reports “Progress is complete!”. The handout's enhancement, a Reset button, is included."
+    },
+    "Lab 7/collapsible.html": {
+      "tag": "7.7",
+      "title": "Collapsible Sections",
+      "description": "Three FAQ panels sharing one “Click to Expand/Collapse” button style. The enhancement asked for a smooth animation and several sections: `collapsible.js` loops over the buttons and toggles a class, and CSS moves `max-height` from 0 to open."
+    },
+    "Lab 7/index.html": {
+      "tag": "Exercise 7",
+      "title": "One-Page Portfolio",
+      "description": "Lab Exercise 7: a single responsive page that contains all seven components — the hero title in a transparent overlay, a profile card, a fading slideshow, animated skill bars and a clickable checklist bar, a contact form on a background image, collapsible FAQ panels and a fixed side menu with smooth scrolling and a scroll-spy. Split across `index.html`, `lab7.css` and `lab7.js`."
     }
   },
   "images": {
@@ -359,6 +413,13 @@
     "Lab 6/pic_bulboff.svg",
     "Lab 6/rock.png",
     "Lab 6/paper.png",
-    "Lab 6/scissors.png"
+    "Lab 6/scissors.png",
+    "Lab 7/hero.jpg",
+    "Lab 7/image1.jpg",
+    "Lab 7/image2.jpg",
+    "Lab 7/image3.jpg",
+    "Lab 7/profile.jpg",
+    "Lab 7/rowan-atkinson.jpg",
+    "Lab 7/background-image.jpg"
   ]
 }

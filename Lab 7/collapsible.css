@@ -1,0 +1,106 @@
+/* ==========================================================================
+   7.7  Collapsible sections  —  collapsible.css
+   The panel is hidden with max-height: 0; adding .active lets it grow to the
+   height in the --panel-height variable, so the change animates.
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px 18px 60px;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f1f4f6;
+  color: #25333c;
+}
+
+h1 {
+  margin: 0 0 26px;
+  text-align: center;
+  font-size: 24px;
+}
+
+.collapsible-group {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.collapsible-section {
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(20, 40, 50, 0.09);
+}
+
+/* The trigger */
+.collapsible {
+  width: 100%;
+  padding: 16px 20px;
+  border: none;
+  background: #007bff;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.25s ease;
+}
+
+.collapsible::after {
+  /* a small plus / minus indicator */
+  content: "+";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.collapsible.active::after {
+  content: "\2212";   /* the minus sign */
+}
+
+.collapsible:hover {
+  background: #0056b3;
+}
+
+/* The panel: closed by default */
+.content {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  background: #fafcfd;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+}
+
+/* Opened by JavaScript */
+.content.active {
+  max-height: 400px;      /* a ceiling comfortably above the real height */
+  padding: 16px 20px;
+}
+
+.content p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #4d5b64;
+}
+
+.content p:last-child {
+  margin-bottom: 0;
+}
+
+.content code {
+  background: #e6ecef;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 13px;
+}

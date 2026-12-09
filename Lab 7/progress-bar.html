@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.6 &middot; Progress Bar</title>
+  <link rel="stylesheet" href="progress-bar.css">
+</head>
+<body>
+
+  <main class="card">
+    <h1>Course Progress</h1>
+    <p class="subtitle">Each click adds another 10% &mdash; finish the bar and the page congratulates you.</p>
+
+    <!-- Section 7.6: the fill element's width is the only number JavaScript changes -->
+    <div class="progress-container">
+      <div id="progress-bar"></div>
+    </div>
+
+    <p id="progress-label">0% complete</p>
+
+    <div class="buttons">
+      <button onclick="increaseProgress()">Increase Progress</button>
+      <!-- Enhancement: a reset button puts the bar back to 0% -->
+      <button class="reset-btn" onclick="resetProgress()">Reset</button>
+    </div>
+  </main>
+
+  <script src="progress-bar.js"></script>
+</body>
+</html>

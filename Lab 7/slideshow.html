@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.4 &middot; Automatic Image Slideshow</title>
+  <link rel="stylesheet" href="slideshow.css">
+</head>
+<body>
+
+  <h1>Terengganu, Three Ways</h1>
+
+  <!-- Section 7.4: three slides; JavaScript shows one at a time and fades it in -->
+  <div class="slideshow-container">
+
+    <div class="slide fade">
+      <img src="image1.jpg" alt="Sunrise over the South China Sea">
+      <p class="caption">Dawn on the South China Sea</p>
+    </div>
+
+    <div class="slide fade">
+      <img src="image2.jpg" alt="Islands seen from the mainland">
+      <p class="caption">Islands from the mainland</p>
+    </div>
+
+    <div class="slide fade">
+      <img src="image3.jpg" alt="Kuala Terengganu skyline at night">
+      <p class="caption">Kuala Terengganu after dark</p>
+    </div>
+
+  </div>
+
+  <p class="note">The slideshow advances itself every three seconds.</p>
+
+  <!-- The behaviour lives in its own file so the markup stays readable -->
+  <script src="slideshow.js"></script>
+</body>
+</html>

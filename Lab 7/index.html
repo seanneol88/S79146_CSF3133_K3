@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aisya Rahman &middot; Front-End Developer &mdash; Lab Exercise 7</title>
+  <meta name="description" content="Lab Exercise 7: a one-page portfolio built from seven dynamic elements.">
+
+  <!-- All styling is external, as the exercise requires -->
+  <link rel="stylesheet" href="lab7.css">
+
+  <!-- Font Awesome for the profile-card social icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+  <!-- =====================================================================
+       7.3  SIDE NAVIGATION (fixed, smooth scrolling)
+       ===================================================================== -->
+  <nav class="side-nav" aria-label="Section navigation">
+    <p class="nav-brand">Aisya&nbsp;R.</p>
+    <a href="#home" class="nav-link">Home</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#work" class="nav-link">Work</a>
+    <a href="#skills" class="nav-link">Skills</a>
+    <a href="#contact" class="nav-link">Contact</a>
+    <a href="#faq" class="nav-link">FAQ</a>
+  </nav>
+
+  <main class="content">
+
+    <!-- ===================================================================
+         7.1  TRANSPARENT IMAGE TEXT — the page title and tagline
+         =================================================================== -->
+    <section id="home" class="hero">
+      <div class="image-container">
+        <img class="hero-image" src="hero.jpg" alt="Sunset over the islands off the Terengganu coast">
+        <div class="overlay-text">
+          <h1>Aisya Rahman</h1>
+          <p>Front-end developer &middot; Kuala Terengganu</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7.5  PROFILE CARD
+         =================================================================== -->
+    <section id="about" class="section">
+      <h2 class="section-title">About me</h2>
+      <div class="about-grid">
+
+        <div class="profile-card">
+          <img class="profile-image" src="profile.jpg" alt="Portrait of Aisya Rahman">
+          <h3>Aisya Rahman</h3>
+          <p class="profile-title">Front-End Developer</p>
+          <p class="profile-description">
+            Diploma in Computer Science, Universiti Malaysia Terengganu.
+            I build accessible, fast-loading pages and I am happiest when a
+            layout finally behaves on a small screen.
+          </p>
+          <div class="social-links">
+            <a href="#" aria-label="Website"><i class="fa-solid fa-globe"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          </div>
+          <a class="contact-btn" href="#contact">Contact Me</a>
+        </div>
+
+        <div class="about-text">
+          <p>
+            I am a final-year Computer Science student who fell for the browser
+            the first time a <code>div</code> actually went where I told it to.
+            Since then I have worked through HTML, CSS and JavaScript one
+            exercise at a time, and this page is the result: seven small
+            components, each built separately first, then assembled here.
+          </p>
+          <p>
+            My work sits at the meeting point of typography and restraint &mdash;
+            a clear heading hierarchy, one accent colour, and no animation that
+            does not tell the reader something.
+          </p>
+          <ul class="fact-list">
+            <li><strong>Based in</strong> Kuala Terengganu, Malaysia</li>
+            <li><strong>Studying</strong> BSc Computer Science, UMT</li>
+            <li><strong>Tools</strong> HTML, CSS, JavaScript, Git</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7.4  IMAGE SLIDESHOW
+         =================================================================== -->
+    <section id="work" class="section">
+      <h2 class="section-title">Recent work</h2>
+      <p class="section-lead">Three photographs from a coastal mapping project, playing on a three-second loop.</p>
+
+      <div class="slideshow-container">
+        <div class="slide fade">
+          <img src="image1.jpg" alt="Sunrise over the South China Sea">
+          <p class="caption">Dawn on the South China Sea</p>
+        </div>
+        <div class="slide fade">
+          <img src="image2.jpg" alt="Islands seen from the mainland">
+          <p class="caption">Islands from the mainland</p>
+        </div>
+        <div class="slide fade">
+          <img src="image3.jpg" alt="Kuala Terengganu skyline at night">
+          <p class="caption">Kuala Terengganu after dark</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7.6  PROGRESS BARS
+         =================================================================== -->
+    <section id="skills" class="section">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-lead">Each bar fills to its real level the first time this section is scrolled into view.</p>
+
+      <div class="skill">
+        <div class="skill-head"><span>HTML &amp; semantics</span><span>90%</span></div>
+        <div class="track"><div class="fill" data-level="90"></div></div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-head"><span>CSS layout &amp; responsive design</span><span>85%</span></div>
+        <div class="track"><div class="fill" data-level="85"></div></div>
+      </div>
+
+      <div class="skill">
+        <div class="skill-head"><span>JavaScript</span><span>70%</span></div>
+        <div class="track"><div class="fill" data-level="70"></div></div>
+      </div>
+
+      <div class="checklist">
+        <h3>Lab 7 checklist</h3>
+        <p class="checklist-note">One component finished, one click at a time.</p>
+        <div class="track track-tall">
+          <div id="progress-bar"></div>
+        </div>
+        <p id="progress-label">0% complete</p>
+        <div class="buttons">
+          <button type="button" class="btn-increase" onclick="increaseProgress()">Increase Progress</button>
+          <button type="button" class="btn-reset" onclick="resetProgress()">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7.2  FORM ON AN IMAGE
+         =================================================================== -->
+    <section id="contact" class="section contact-section">
+      <h2 class="section-title">Say hello</h2>
+      <p class="section-lead">Open to internships in front-end development for the coming semester.</p>
+
+      <div class="form-wrap">
+        <div class="form-container">
+          <h3>Get in touch</h3>
+          <form action="#" method="post" id="contact-form">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="3" placeholder="A sentence or two" required></textarea>
+
+            <button type="submit">Send Message</button>
+          </form>
+          <p class="form-note" id="form-note" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7.7  COLLAPSIBLE SECTIONS
+         =================================================================== -->
+    <section id="faq" class="section">
+      <h2 class="section-title">Questions people ask</h2>
+
+      <div class="collapsible-group">
+
+        <div class="collapsible-section">
+          <button class="collapsible" type="button">Click to Expand/Collapse</button>
+          <div class="content">
+            <p>
+              <strong>What did you build first?</strong> The transparent caption
+              from section 7.1 &mdash; an image with a translucent box pinned to
+              its centre. It became the title block at the top of this page.
+            </p>
+          </div>
+        </div>
+
+        <div class="collapsible-section">
+          <button class="collapsible" type="button">Click to Expand/Collapse</button>
+          <div class="content">
+            <p>
+              <strong>Why a side menu?</strong> The page is long and the menu
+              stays in one place, so a reader can jump between sections without
+              scrolling back up. <code>scroll-behavior: smooth</code> makes the
+              jump readable.
+            </p>
+          </div>
+        </div>
+
+        <div class="collapsible-section">
+          <button class="collapsible" type="button">Click to Expand/Collapse</button>
+          <div class="content">
+            <p>
+              <strong>How do the skill bars work?</strong> Each fill has a
+              <code>data-level</code> attribute holding its percentage; a
+              small script sets the width once the bar scrolls into view, and a
+              CSS transition does the movement.
+            </p>
+          </div>
+        </div>
+
+        <div class="collapsible-section">
+          <button class="collapsible" type="button">Click to Expand/Collapse</button>
+          <div class="content">
+            <p>
+              <strong>Is anything loaded from outside?</strong> Only the icon
+              font. Every photograph on the page was drawn for this exercise, and
+              all styling lives in <code>lab7.css</code>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Lab Exercise 7 &middot; CSF3133 &middot; built with HTML, CSS and JavaScript</p>
+    </footer>
+
+  </main>
+
+  <!-- All behaviour is external too -->
+  <script src="lab7.js"></script>
+</body>
+</html>

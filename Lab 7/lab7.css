@@ -1,0 +1,746 @@
+/* ==========================================================================
+   Lab Exercise 7  —  lab7.css
+   One page that assembles the seven chapter components:
+
+     7.1  .image-container / .overlay-text   hero title over a photograph
+     7.2  .form-container                     form card on a background image
+     7.3  .side-nav / .content                fixed menu + smooth scrolling
+     7.4  .slideshow-container / .slide       fading image slideshow
+     7.5  .profile-card                       portrait, title, socials, button
+     7.6  .track / .fill / #progress-bar      progress bars
+     7.7  .collapsible / .content             expanding FAQ panels
+
+   Palette: deep sea #0f3a48, sand #f3efe6, coral #e2684a, ink #222d33.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0.  Base
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;              /* 7.3 — smooth anchor scrolling */
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  background: #f3efe6;
+  color: #222d33;
+  line-height: 1.65;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+code {
+  background: #e7e4d9;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 0.92em;
+}
+
+/* --------------------------------------------------------------------------
+   7.3  Side navigation
+   -------------------------------------------------------------------------- */
+.side-nav {
+  position: fixed;
+  top: 50%;
+  left: 18px;
+  transform: translateY(-50%);
+  width: 200px;
+  padding: 16px 0 10px;
+  border-radius: 10px;
+  background: #0f3a48;
+  box-shadow: 0 12px 28px rgba(10, 35, 45, 0.28);
+  z-index: 20;
+}
+
+.nav-brand {
+  margin: 0 0 12px;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8fb3c0;
+}
+
+.side-nav a {
+  display: block;
+  padding: 10px 18px;
+  color: #e8f1f4;
+  text-decoration: none;
+  font-size: 15px;
+  background: #14495a;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.2s ease, padding-left 0.2s ease, color 0.2s ease;
+}
+
+.side-nav a:hover,
+.side-nav a:focus-visible {
+  background: #1b5c70;
+  padding-left: 24px;
+  color: #ffffff;
+  outline: none;
+}
+
+.side-nav a.active {
+  background: #e2684a;
+  color: #ffffff;
+  padding-left: 24px;
+}
+
+/* Room for the fixed menu */
+.content {
+  margin-left: 236px;
+  padding: 0 40px 0 0;
+  max-width: 940px;
+}
+
+/* --------------------------------------------------------------------------
+   7.1  Transparent image text — hero
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-top: 48px;
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(15, 58, 72, 0.22);
+}
+
+.hero-image {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 88%;
+  padding: 18px 28px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  text-align: center;
+}
+
+.overlay-text h1 {
+  margin: 0 0 6px;
+  font-size: 40px;
+  letter-spacing: 0.02em;
+}
+
+.overlay-text p {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f1e7d6;
+}
+
+/* --------------------------------------------------------------------------
+   Shared section furniture
+   -------------------------------------------------------------------------- */
+.section {
+  padding: 64px 0 8px;
+  scroll-margin-top: 16px;
+}
+
+.section-title {
+  margin: 0 0 6px;
+  font-size: 26px;
+  color: #0f3a48;
+  letter-spacing: 0.01em;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: #e2684a;
+}
+
+.section-lead {
+  margin: 16px 0 26px;
+  color: #5f7079;
+  font-size: 15px;
+  max-width: 62ch;
+}
+
+/* --------------------------------------------------------------------------
+   7.5  Profile card
+   -------------------------------------------------------------------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  margin-top: 26px;
+}
+
+.profile-card {
+  width: 300px;
+  max-width: 100%;
+  padding: 26px 22px 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(15, 58, 72, 0.14);
+  text-align: center;
+}
+
+.profile-image {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #eef3f3;
+  box-shadow: 0 4px 12px rgba(15, 58, 72, 0.18);
+}
+
+.profile-card h3 {
+  margin: 16px 0 4px;
+  font-size: 20px;
+  color: #0f3a48;
+}
+
+.profile-title {
+  margin: 0 0 14px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8598a0;
+}
+
+.profile-description {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #55636b;
+  text-align: left;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.social-links a {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eef3f3;
+  color: #33505c;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.social-links a:hover {
+  background: #0f3a48;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.contact-btn {
+  display: block;
+  padding: 11px;
+  border-radius: 6px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: background 0.25s ease;
+}
+
+.contact-btn:hover {
+  background: #333333;
+}
+
+.about-text p {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: #3f4d55;
+}
+
+.fact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #dcdcd2;
+}
+
+.fact-list li {
+  padding: 9px 0;
+  font-size: 14px;
+  color: #45535b;
+  border-bottom: 1px solid #dcdcd2;
+}
+
+.fact-list strong {
+  display: inline-block;
+  min-width: 96px;
+  color: #0f3a48;
+}
+
+/* --------------------------------------------------------------------------
+   7.4  Slideshow
+   -------------------------------------------------------------------------- */
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #10323d;
+  box-shadow: 0 14px 32px rgba(15, 58, 72, 0.22);
+}
+
+.slide {
+  display: none;
+  height: 100%;
+  position: relative;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  margin: 0;
+  padding: 12px 18px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+}
+
+.fade {
+  animation: fadeEffect 1s ease-in-out;
+}
+
+@keyframes fadeEffect {
+  from { opacity: 0.25; }
+  to   { opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   7.6  Progress bars
+   -------------------------------------------------------------------------- */
+.skill {
+  margin-bottom: 18px;
+  max-width: 640px;
+}
+
+.skill-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #40505a;
+  margin-bottom: 6px;
+}
+
+.track {
+  width: 100%;
+  height: 14px;
+  border-radius: 7px;
+  background: #e0e0e0;
+  overflow: hidden;
+}
+
+.track-tall {
+  height: 30px;
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+
+.fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 7px;
+  background: #0f3a48;
+  transition: width 0.9s ease;
+}
+
+#progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: 15px;
+  background: #4caf50;
+  transition: width 0.4s ease;
+}
+
+#progress-label {
+  margin: 8px 0 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #3d6b46;
+}
+
+.checklist {
+  margin-top: 30px;
+  padding: 22px 24px 20px;
+  max-width: 640px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(15, 58, 72, 0.1);
+}
+
+.checklist h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: #0f3a48;
+}
+
+.checklist-note {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #5f7079;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.buttons button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #4caf50;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.15s ease;
+}
+
+.buttons button:hover {
+  background: #3d9142;
+}
+
+.buttons button:active {
+  transform: scale(0.98);
+}
+
+.buttons .btn-reset {
+  background: #6c7780;
+}
+
+.buttons .btn-reset:hover {
+  background: #57626b;
+}
+
+/* --------------------------------------------------------------------------
+   7.2  Form on an image
+   -------------------------------------------------------------------------- */
+.form-wrap {
+  margin-top: 26px;
+  padding: 40px;
+  border-radius: 14px;
+  background-image: linear-gradient(rgba(10, 42, 52, 0.35), rgba(10, 42, 52, 0.35)),
+                    url("background-image.jpg");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+}
+
+.form-container {
+  width: 300px;
+  max-width: 100%;
+  padding: 26px 24px 20px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.form-container h3 {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 19px;
+  color: #0f3a48;
+}
+
+.form-container label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #45525c;
+}
+
+.form-container input,
+.form-container textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border: 1px solid #c8d2d8;
+  border-radius: 5px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.form-container input:focus,
+.form-container textarea:focus {
+  outline: none;
+  border-color: #28a745;
+  box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.2);
+}
+
+.form-container button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 5px;
+  background: #28a745;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.form-container button:hover {
+  background: #218838;
+}
+
+.form-note {
+  min-height: 18px;
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1c7c31;
+}
+
+/* --------------------------------------------------------------------------
+   7.7  Collapsible panels
+   -------------------------------------------------------------------------- */
+.collapsible-group {
+  margin-top: 26px;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.collapsible-section {
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(15, 58, 72, 0.09);
+}
+
+.collapsible {
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  background: #007bff;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  font-family: inherit;
+  text-align: left;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.collapsible::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 19px;
+  line-height: 1;
+}
+
+.collapsible.active::after {
+  content: "\2212";
+}
+
+.collapsible:hover {
+  background: #0056b3;
+}
+
+.collapsible-section .content {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  background: #fbfdfd;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+}
+
+.collapsible-section .content.active {
+  max-height: 400px;
+  padding: 16px 20px;
+}
+
+.collapsible-section .content p {
+  margin: 0;
+  font-size: 14px;
+  color: #4d5b64;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  margin-top: 70px;
+  padding: 24px 0 30px;
+  border-top: 1px solid #dcdcd2;
+  font-size: 13px;
+  color: #5f7079;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive: below 900px the fixed menu becomes a sticky top bar
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .side-nav {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    transform: none;
+    display: flex;
+    align-items: stretch;
+    padding: 0;
+    border-radius: 0;
+    overflow-x: auto;
+  }
+
+  .nav-brand {
+    display: none;
+  }
+
+  .side-nav a {
+    flex: 1 0 auto;
+    padding: 13px 16px;
+    text-align: center;
+    border-top: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .side-nav a:hover,
+  .side-nav a.active {
+    padding-left: 16px;
+  }
+
+  .content {
+    margin-left: 0;
+    padding: 0 16px;
+    max-width: none;
+  }
+
+  .hero {
+    padding-top: 66px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .form-container {
+    width: 90%;
+  }
+
+  .section {
+    padding: 48px 0 8px;
+    scroll-margin-top: 60px;
+  }
+
+  .hero-image {
+    height: 280px;
+  }
+
+  .overlay-text h1 {
+    font-size: 28px;
+  }
+
+  .overlay-text p {
+    font-size: 12px;
+  }
+
+  .section-title {
+    font-size: 22px;
+  }
+
+  .about-grid {
+    gap: 24px;
+  }
+
+  .slideshow-container {
+    height: 300px;
+  }
+
+  .form-wrap {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .overlay-text {
+    padding: 12px 16px;
+  }
+
+  .overlay-text p {
+    letter-spacing: 0.06em;
+  }
+
+  .hero-image {
+    height: 220px;
+  }
+
+  .overlay-text h1 {
+    font-size: 22px;
+  }
+
+  .slideshow-container {
+    height: 220px;
+  }
+}

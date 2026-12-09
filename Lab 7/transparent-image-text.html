@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7.1 &middot; Text Over a Transparent Image</title>
+  <!-- External CSS, as required by the handout -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Section 7.1: a plain <img> with an absolutely positioned overlay -->
+  <div class="image-container">
+    <img src="hero.jpg" alt="Sunset over the islands off the Terengganu coast">
+    <div class="overlay-text">Welcome to Web Design</div>
+  </div>
+
+  <p class="note">
+    The wrapper is <code>position: relative</code> and the text is
+    <code>position: absolute</code> with <code>top: 50%</code>,
+    <code>left: 50%</code> and <code>transform: translate(-50%, -50%)</code>,
+    so the caption stays centred no matter how wide the picture is.
+  </p>
+
+</body>
+</html>

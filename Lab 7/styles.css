@@ -1,0 +1,70 @@
+/* ==========================================================================
+   7.1  Text over a transparent image  —  styles.css
+   The wrapper is the positioning context; the caption is pinned to its
+   centre with absolute positioning + translate(-50%, -50%).
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 30px 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f0f4f5;
+  color: #23303a;
+  text-align: center;
+}
+
+/* Positioning context for the overlay text */
+.image-container {
+  position: relative;
+  width: 80%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.image-container img {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+}
+
+/* The semi-transparent caption sitting on top of the picture */
+.overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 24px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.note {
+  max-width: 600px;
+  margin: 24px auto 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #55646f;
+}
+
+.note code {
+  background: #e1e8ea;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* Keep the caption inside the picture on small screens */
+@media (max-width: 480px) {
+  .overlay-text {
+    font-size: 18px;
+    padding: 8px 14px;
+    white-space: normal;
+  }
+}
