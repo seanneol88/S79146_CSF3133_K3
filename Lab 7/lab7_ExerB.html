@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KampusFit Club &mdash; Additional Lab Exercise 7, Problem B</title>
+
+  <!-- 6. Comments: every section of this page is labelled, and all styling
+       lives in this one external sheet -->
+  <link rel="stylesheet" href="lab7_ExerB.css">
+
+  <!-- Font Awesome supplies the three social icons on the coach's card -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+  <!-- =====================================================================
+       2. SIDE NAVIGATION - fixed on the left, three links, smooth scrolling
+       (html { scroll-behavior: smooth } in lab7_ExerB.css, hover below)
+       ===================================================================== -->
+  <nav class="side-nav" aria-label="Sections">
+    <p class="side-nav-title">KampusFit</p>
+    <a href="#about">About</a>
+    <a href="#coach">Coach</a>
+    <a href="#join">Join</a>
+  </nav>
+
+  <main class="page">
+
+    <!-- ===================================================================
+         1. TRANSPARENT IMAGE TEXT - full-width banner, rgba overlay
+         =================================================================== -->
+    <header class="banner">
+      <img src="kampusfit-banner.jpg" alt="KampusFit training session in the campus gymnasium">
+      <div class="banner-overlay">
+        <h1>KampusFit Club</h1>
+        <p>Train together. Stay strong all semester.</p>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         ABOUT
+         =================================================================== -->
+    <section id="about">
+      <h2>About the club</h2>
+      <p>
+        KampusFit is the student fitness club of Universiti Malaysia Terengganu.
+        We meet three evenings a week in the campus gymnasium and on the running
+        track, and we run a beginner-friendly circuit class every Saturday
+        morning. Everything is free for registered students &mdash; you only
+        need a pair of training shoes and a water bottle.
+      </p>
+
+      <ul class="fact-list">
+        <li><strong>Sessions</strong> Tuesday, Thursday and Saturday</li>
+        <li><strong>Where</strong> Gymnasium and running track, UMT</li>
+        <li><strong>Fee</strong> Free for UMT students</li>
+      </ul>
+    </section>
+
+    <!-- ===================================================================
+         3. PROFILE CARD - round photo, name, title, description,
+            three social links and a Contact button
+         =================================================================== -->
+    <section id="coach">
+      <h2>Meet the coach</h2>
+
+      <div class="profile-card">
+        <img class="coach-photo" src="coach.jpg" alt="Portrait of Coach Farid Zulkifli">
+        <h3>Farid Zulkifli</h3>
+        <p class="coach-title">Head Coach &middot; Strength &amp; Conditioning</p>
+        <p class="coach-description">
+          Eight years of coaching student athletes, a degree in Sports Science
+          and a stubborn belief that good technique beats heavy weights. Farid
+          plans every circuit we run and is the reason nobody skips leg day.
+        </p>
+
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+
+        <a class="contact-btn" href="#join">Contact</a>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4 + 5. FORM ON AN IMAGE, with the progress bar above it
+         =================================================================== -->
+    <section id="join">
+      <h2>Join the club</h2>
+      <p class="section-lead">
+        Fill in the four fields below &mdash; the bar above the form keeps count.
+      </p>
+
+      <!-- 5. Progress bar: +25% per completed field, -25% when one is cleared -->
+      <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p class="progress-text"><span id="progress-percent">0</span>% complete</p>
+      <p class="progress-message" id="progress-message" role="status"></p>
+
+      <!-- 4. The form itself sits on a background photograph -->
+      <div class="form-wrap">
+        <div class="form-container">
+          <h3>Membership sign-up</h3>
+
+          <form action="#" method="post" id="join-form">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required>
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="you@student.umt.edu.my" required>
+
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" placeholder="012-3456789" required>
+
+            <label for="activity">Preferred activity</label>
+            <select id="activity" name="activity" required>
+              <option value="">Choose an activity</option>
+              <option value="circuit">Circuit training</option>
+              <option value="weights">Weight training</option>
+              <option value="running">Running group</option>
+              <option value="yoga">Yoga and mobility</option>
+            </select>
+
+            <button type="submit">Submit Registration</button>
+          </form>
+
+          <p class="form-note" id="form-note" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p>KampusFit Club &middot; Additional Lab Exercise 7, Problem B</p>
+    </footer>
+  </main>
+
+  <!-- 6. All behaviour lives in this external file -->
+  <script src="lab7_ExerB.js"></script>
+</body>
+</html>

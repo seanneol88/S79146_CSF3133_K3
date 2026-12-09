@@ -40,6 +40,50 @@ All styling is external (`lab7.css`) and all behaviour is external
 (`lab7.js`). Below 900px the menu becomes a sticky top bar and the About grid
 stacks into one column.
 
+## Additional Lab Exercise 7
+
+Two further problems, from the additional handout.
+
+### Problem A — EcoKampus Volunteer Day (debug and extend)
+
+`lab7_ExerA.html` + `lab7_ExerA.css` + `lab7_ExerA.js`
+
+Twelve errors in the supplied page are listed with the handout's own line
+numbers in an HTML comment at the top of `<body>`, and corrected:
+
+| # | Line | Error → fix |
+| --- | --- | --- |
+| 1 | 8 | `.banner` at `position: static` → `relative`, so the caption centres on the photograph |
+| 2 | 12 | `rgb(0, 0, 0)` → `rgba(0, 0, 0, 0.5)` for the translucent caption |
+| 3 | 39 | `getElementsByClassName("slides")` → `"slide"` (the collection was empty) |
+| 4 | 45 | `slides[slideIndex]` → `slides[slideIndex - 1]` (off by one) |
+| 5 | 46 | `setTimeout(showSlides(), 3000)` → `setTimeout(showSlides, 3000)` (was infinite recursion) |
+| 6 | 51 | `getElementById("Join")` → `"join"` (was `null`) |
+| 7 | 54 | `style.width = progress` → `progress + "%"` |
+| 8 | 52 | `progress <= 100` → `progress < 100` plus a clamp (the bar reached 110%) |
+| 9 | 58 | `querySelector("collapsible")` → `querySelectorAll(".collapsible")` |
+| 10 | 61 | `if (panel.style.display = "block")` → a `classList` toggle (assignment, not comparison) |
+| 11 | 34 | one question with no wrapper and a generic `.content` → a `.faq-item` each, wired with `querySelectorAll()` |
+| 12 | 5 | no `<meta name="viewport">` → added, so the page can be responsive |
+
+Extensions: a fixed side menu with smooth scrolling and hover, the percentage
+as text, a Reset button, “Registration full!” at 100% with the Join button
+disabled, and two more FAQ questions that open and close independently.
+
+### Problem B — KampusFit Club membership page
+
+`lab7_ExerB.html` + `lab7_ExerB.css` + `lab7_ExerB.js`
+
+Built to the brief: a full-width banner with an `rgba(0, 0, 0, 0.55)` title and
+tagline overlay; a fixed side menu (About, Coach, Join) with smooth scrolling,
+hover and a content column inset far enough that it never covers the text; the
+coach's profile card with a round photograph, name, title, description, three
+social links and a Contact button; and a sign-up form (name, e-mail, phone,
+activity) on a background image, all four fields `required`, readable on
+screens narrower than 768px. The progress bar above the form moves 25% for
+every completed field, drops when a field is cleared, shows the percentage as
+text and announces “Ready to submit!” at 100%.
+
 ## Submission
 
 `Lab7_Project.zip` holds the exercise as the handout asks for it — one
@@ -51,16 +95,15 @@ rebuilt from them whenever they change.
 
 Checked on the published site:
 
-- **W3C Nu** — all eight pages: “No errors or warnings to show.”
-- **Jigsaw, CSS level 3** — all eight style sheets: “Congratulations! No Error
+- **W3C Nu** — all ten pages: “No errors or warnings to show.”
+- **Jigsaw, CSS level 3** — all ten style sheets: “Congratulations! No Error
   Found.”
 
 ## Notes
 
-- The seven photographs (`hero.jpg`, `image1–3.jpg`, `profile.jpg`,
-  `background-image.jpg`, `rowan-atkinson.jpg`) were drawn for this exercise;
-  the module supplied none. `rowan-atkinson.jpg` is an illustration, not a
-  photograph of the actor.
+- All fourteen photographs in this folder were drawn for the exercises; neither
+  handout supplied any. `rowan-atkinson.jpg` and `coach.jpg` are illustrations,
+  not photographs of real people.
 - The social icons come from Font Awesome 6 on cdnjs. The handout's `fa fa-globe`
   prefixes are Font Awesome 4, so `fa-solid` / `fa-brands` are used instead; if
   the CDN is unreachable the card still lays out, only the glyphs are missing.

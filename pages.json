@@ -61,7 +61,9 @@
         "profile-card.html",
         "progress-bar.html",
         "collapsible.html",
-        "index.html"
+        "index.html",
+        "lab7_ExerA.html",
+        "lab7_ExerB.html"
       ]
     }
   },
@@ -374,6 +376,16 @@
       "tag": "Exercise 7",
       "title": "One-Page Portfolio",
       "description": "Lab Exercise 7: a single responsive page that contains all seven components — the hero title in a transparent overlay, a profile card, a fading slideshow, animated skill bars and a clickable checklist bar, a contact form on a background image, collapsible FAQ panels and a fixed side menu with smooth scrolling and a scroll-spy. Split across `index.html`, `lab7.css` and `lab7.js`."
+    },
+    "Lab 7/lab7_ExerA.html": {
+      "tag": "Problem A",
+      "title": "EcoKampus Volunteer Day — Debug & Extend",
+      "description": "Twelve errors in the supplied page found and listed with the handout's line numbers in an HTML comment, then fixed: the banner needed `position: relative`, the caption `rgba(0, 0, 0, 0.5)`, the slideshow the `slide` class, `slides[slideIndex - 1]` and `setTimeout(showSlides, 3000)`, the button id `join`, `progress + \"%\"` and a `===` test. Extended with a fixed side menu, percentage text, a Reset button, “Registration full!” at 100% with Join disabled, and three independently expanding FAQ items. Split across `lab7_ExerA.html`, `lab7_ExerA.css` and `lab7_ExerA.js`."
+    },
+    "Lab 7/lab7_ExerB.html": {
+      "tag": "Problem B",
+      "title": "KampusFit Club — Membership Page",
+      "description": "A club page built from the brief: a full-width banner with a semi-transparent title overlay, a fixed side menu with smooth scrolling that clears the content, the coach's profile card with a round photograph and three social links, and a sign-up form on a background image whose progress bar moves 25% for each of the four completed fields and says “Ready to submit!” at 100%. Split across `lab7_ExerB.html`, `lab7_ExerB.css` and `lab7_ExerB.js`."
     }
   },
   "images": {
@@ -420,6 +432,13 @@
     "Lab 7/image3.jpg",
     "Lab 7/profile.jpg",
     "Lab 7/rowan-atkinson.jpg",
-    "Lab 7/background-image.jpg"
+    "Lab 7/background-image.jpg",
+    "Lab 7/banner.jpg",
+    "Lab 7/photo1.jpg",
+    "Lab 7/photo2.jpg",
+    "Lab 7/photo3.jpg",
+    "Lab 7/coach.jpg",
+    "Lab 7/kampusfit-banner.jpg",
+    "Lab 7/join-bg.jpg"
   ]
 }

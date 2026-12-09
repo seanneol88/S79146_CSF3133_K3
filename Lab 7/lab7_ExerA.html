@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoKampus Volunteer Day &mdash; Additional Lab Exercise 7, Problem A</title>
+
+  <!-- All styling moved out of the page into this sheet (instruction 8) -->
+  <link rel="stylesheet" href="lab7_ExerA.css">
+</head>
+<body>
+
+<!--
+  ============================================================================
+  Additional Lab Exercise 7 - Problem A
+  Errors found in the given code, with the line numbers of the handout listing.
+
+  Error 1  (Line 8)   .banner is position: static, so the absolutely
+                      positioned .banner-text is centred on the page instead of
+                      on the photograph.  Fixed with position: relative.
+  Error 2  (Line 12)  background-color: rgb(0, 0, 0) is fully opaque, so the
+                      caption hides the picture instead of tinting it.
+                      Fixed with rgba(0, 0, 0, 0.5).
+  Error 3  (Line 39)  getElementsByClassName("slides") collects nothing: the
+                      markup uses class="slide".  slides.length is 0, so the
+                      loop does nothing and no slide is ever shown.
+                      Fixed with getElementsByClassName("slide").
+  Error 4  (Line 45)  The counter is incremented before it is used, so
+                      slides[slideIndex] starts at the second slide and reads
+                      past the end of the last one.  Fixed with
+                      slides[slideIndex - 1].
+  Error 5  (Line 46)  setTimeout(showSlides(), 3000) calls showSlides()
+                      immediately, which calls itself again: the stack
+                      overflows and the timer is handed undefined.
+                      Fixed with setTimeout(showSlides, 3000).
+  Error 6  (Line 51)  getElementById("Join") returns null because the button's
+                      id is "join", so addEventListener throws.
+                      Fixed with getElementById("join").
+  Error 7  (Line 54)  style.width = progress assigns a bare number, which is
+                      not a valid CSS width.  Fixed with progress + "%".
+  Error 8  (Line 52)  if (progress <= 100) lets the bar grow to 110%.
+                      Fixed with progress < 100 and a clamp at 100.
+  Error 9  (Line 58)  querySelector("collapsible") searches for an element
+                      named <collapsible>; the class selector needs a dot.
+                      Fixed with querySelectorAll(".collapsible").
+  Error 10 (Line 61)  if (panel.style.display = "block") assigns instead of
+                      comparing, so the test is always true and the panel can
+                      only ever be closed.  Fixed by toggling a class instead.
+  Error 11 (Line 34)  The one question and its panel have no wrapper and share
+                      the generic class .content, so further questions cannot be
+                      added without collisions.  Each question now lives in a
+                      .faq-item and all of them are wired up with
+                      querySelectorAll().
+  Error 12 (Line 5)   No <meta name="viewport"> next to the charset on line 4,
+                      so the page cannot adapt to the screen width at all.
+                      Added.
+
+  Part 2 of the exercise is the extension: the fixed side navigation, the
+  percentage text, the Reset button, "Registration full!" at 100% with the Join
+  button disabled, and two further FAQ items that open and close on their own.
+  ============================================================================
+-->
+
+  <!-- ===================== 7.3 Fixed side navigation ===================== -->
+  <nav class="side-nav">
+    <p class="side-nav-title">EcoKampus</p>
+    <a href="#top">Home</a>
+    <a href="#photos">Photos</a>
+    <a href="#progress">Progress</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <!-- ===================== 7.1 Transparent image text ==================== -->
+  <header class="banner" id="top">
+    <img src="banner.jpg" alt="Students cleaning the beach at sunrise">
+    <h1 class="banner-text">EcoKampus Volunteer Day</h1>
+  </header>
+
+  <main class="page">
+
+    <p class="intro">
+      One Saturday, one beach, one campus that leaves it cleaner than it found
+      it. Sign up below and watch the volunteer list fill up.
+    </p>
+
+    <!-- ===================== 7.4 Automatic slideshow ==================== -->
+    <section id="photos">
+      <h2>Last year, in three pictures</h2>
+
+      <div class="slideshow">
+        <div class="slide fade">
+          <img src="photo1.jpg" alt="Beach clean-up">
+        </div>
+        <div class="slide fade">
+          <img src="photo2.jpg" alt="Tree planting">
+        </div>
+        <div class="slide fade">
+          <img src="photo3.jpg" alt="Recycling booth">
+        </div>
+      </div>
+
+      <p class="note">The photographs change by themselves every three seconds.</p>
+    </section>
+
+    <!-- ===================== 7.6 Progress bar =========================== -->
+    <section id="progress">
+      <h2>Volunteer Registration Progress</h2>
+
+      <div class="progress-container">
+        <div class="progress-bar" id="bar"></div>
+      </div>
+
+      <!-- Extension: the percentage as text, and the 100% message -->
+      <p class="progress-text"><span id="percent">0</span>% of the places taken</p>
+      <p class="progress-message" id="message" role="status"></p>
+
+      <div class="buttons">
+        <button id="join" type="button">Join as Volunteer</button>
+        <!-- Extension: a Reset button puts the bar back to 0% -->
+        <button id="reset" class="reset" type="button">Reset</button>
+      </div>
+    </section>
+
+    <!-- ===================== 7.7 Collapsible FAQ ======================== -->
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+
+      <!-- Three independent questions; the script toggles each one on its own -->
+      <div class="faq-item">
+        <button class="collapsible" type="button">Who can join?</button>
+        <div class="content">
+          <p>All UMT students are welcome.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="collapsible" type="button">What should I bring?</button>
+        <div class="content">
+          <p>Gloves, a refillable water bottle and closed shoes. Bags and
+            pickers are handed out at the registration desk.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="collapsible" type="button">Do I get a certificate?</button>
+        <div class="content">
+          <p>Yes &mdash; every volunteer who stays for the whole morning
+            receives a participation certificate by e-mail within a week.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p>EcoKampus Volunteer Day &middot; Additional Lab Exercise 7, Problem A</p>
+    </footer>
+  </main>
+
+  <!-- All behaviour moved out of the page into this file (instruction 8) -->
+  <script src="lab7_ExerA.js"></script>
+</body>
+</html>
