@@ -254,10 +254,12 @@ S79146_CSF3133_K3/
 │   ├── kampusfit-banner.jpg
 │   ├── lab7.css
 │   ├── lab7.js
+│   ├── lab7_ExerA validation.png
 │   ├── lab7_ExerA.css
 │   ├── lab7_ExerA.html
 │   ├── lab7_ExerA.js
 │   ├── Lab7_ExerA_Submission.zip
+│   ├── lab7_ExerB validation.png
 │   ├── lab7_ExerB.css
 │   ├── lab7_ExerB.html
 │   ├── lab7_ExerB.js
@@ -341,9 +343,12 @@ calculator has three results captured too - grade A in green, grade C in
 orange and grade F in red, each with the "Checked on" line and the four-row
 grade table.
 
-Lab 7 has no screenshots yet, because its pages went through the validators as
-text: all ten pages in `Lab 7/` — the seven chapter demos, the exercise page and
-the two additional problems (`lab7_ExerA.html`, `lab7_ExerB.html`) — return
+Lab 7's two additional problems are filed with screenshots:
+`lab7_ExerA validation.png` and `lab7_ExerB validation.png`, both Nu results
+reading "No errors or warnings to show" — the first for the corrected EcoKampus
+page once it was extended, the second for the KampusFit page. The other eight
+pages in `Lab 7/` were checked as text: all ten pages — the seven chapter demos,
+the exercise page and the two additional problems — return
 "No errors or warnings to show" from the W3C Nu checker, and all ten style
 sheets — `styles.css`, `form-styles.css`, `side-navigation.css`,
 `slideshow.css`, `profile-card.css`, `progress-bar.css`, `collapsible.css`,
@@ -390,6 +395,8 @@ for the markup (both "No errors or warnings to show"), and
 | [`Lab 6/grade A.png`](Lab%206/grade%20A.png) | Lab 6 — Grade Calculator, grade A (93) |
 | [`Lab 6/grade C.png`](Lab%206/grade%20C.png) | Lab 6 — Grade Calculator, grade C (63.5) |
 | [`Lab 6/grade F.png`](Lab%206/grade%20F.png) | Lab 6 — Grade Calculator, grade F (0) |
+| [`Lab 7/lab7_ExerA validation.png`](Lab%207/lab7_ExerA%20validation.png) | Lab 7 — Problem A (EcoKampus Volunteer Day) |
+| [`Lab 7/lab7_ExerB validation.png`](Lab%207/lab7_ExerB%20validation.png) | Lab 7 — Problem B (KampusFit Club) |
 
 ---
 

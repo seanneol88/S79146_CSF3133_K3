@@ -98,11 +98,12 @@ plus the images they need, so the pages work as soon as the folder is unzipped:
 
 | Archive | Contents |
 | --- | --- |
-| `Lab7_ExerA_Submission.zip` | `Lab7_ExerA/` — `lab7_ExerA.html`, `.css`, `.js`, `banner.jpg`, `photo1–3.jpg` |
-| `Lab7_ExerB_Submission.zip` | `Lab7_ExerB/` — `lab7_ExerB.html`, `.css`, `.js`, `kampusfit-banner.jpg`, `coach.jpg`, `join-bg.jpg` |
+| `Lab7_ExerA_Submission.zip` | `Lab7_ExerA/` — `lab7_ExerA.html`, `.css`, `.js`, `banner.jpg`, `photo1–3.jpg`, `validation.png` |
+| `Lab7_ExerB_Submission.zip` | `Lab7_ExerB/` — `lab7_ExerB.html`, `.css`, `.js`, `kampusfit-banner.jpg`, `coach.jpg`, `join-bg.jpg`, `validation.png` |
 
-The validation screenshots are the one part of the handout's submission list
-that comes from outside this repository, so they are filed as they arrive.
+The validation screenshot of each problem is copied into its bundle as
+`validation.png`, so each archive is the complete submission: the three named
+files, the images the page loads and the Nu result.
 
 ## Validation
 
@@ -111,6 +112,11 @@ Checked on the published site:
 - **W3C Nu** — all ten pages: “No errors or warnings to show.”
 - **Jigsaw, CSS level 3** — all ten style sheets: “Congratulations! No Error
   Found.”
+
+The two additional problems also have their validation screenshots filed, as
+the handout asks: `lab7_ExerA validation.png` and
+`lab7_ExerB validation.png`, both showing the Nu “No errors or warnings to
+show” banner.
 
 ## Notes
 
