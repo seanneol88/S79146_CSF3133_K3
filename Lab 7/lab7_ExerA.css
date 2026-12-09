@@ -1,0 +1,384 @@
+/* ==========================================================================
+   Additional Lab Exercise 7 - Problem A
+   EcoKampus Volunteer Day  -  lab7_ExerA.css
+
+   The rules from the given code are kept, with the two corrections described in
+   the HTML comment (the banner needs a positioning context and the caption needs
+   a transparent background).  Everything below the first block is the Part 2
+   extension: the fixed side navigation and the progress-bar text.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1.  Base
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* Smooth scrolling for the side-navigation links (extension, step 5) */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f7f4;
+  color: #23302a;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   2.  Transparent image text  (corrected lines 8 and 12)
+   -------------------------------------------------------------------------- */
+
+/* Error 1: was position: static - the caption needs a positioned parent */
+.banner {
+  position: relative;
+}
+
+.banner img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Error 2: was background-color: rgb(0, 0, 0) - opaque */
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  padding: 10px 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+  text-align: center;
+  font-size: 34px;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   3.  Fixed side navigation  (extension, step 5)
+   position: fixed keeps it on screen; the content column gets a margin wide
+   enough that the menu never covers any text.
+   -------------------------------------------------------------------------- */
+.side-nav {
+  position: fixed;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  width: 170px;
+  padding: 12px 0 6px;
+  border-radius: 10px;
+  background: #1f5c46;
+  box-shadow: 0 10px 24px rgba(20, 60, 45, 0.28);
+  z-index: 10;
+}
+
+.side-nav-title {
+  margin: 0 0 10px;
+  padding: 0 16px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a9d3bd;
+}
+
+.side-nav a {
+  display: block;
+  padding: 10px 16px;
+  color: #eaf5ef;
+  text-decoration: none;
+  font-size: 15px;
+  background: #276b52;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.2s ease, padding-left 0.2s ease;
+}
+
+/* Hover effect required by step 5 */
+.side-nav a:hover,
+.side-nav a:focus-visible {
+  background: #328a69;
+  padding-left: 22px;
+  color: #ffffff;
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   4.  Page column
+   -------------------------------------------------------------------------- */
+.page {
+  margin-left: 206px;
+  padding: 0 28px 40px 0;
+  max-width: 860px;
+}
+
+.intro {
+  margin: 26px 0 0;
+  font-size: 16px;
+  color: #46554d;
+}
+
+section {
+  padding-top: 34px;
+  /* so the sticky menu does not sit over a heading we have jumped to */
+  scroll-margin-top: 18px;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+  color: #1f5c46;
+}
+
+/* --------------------------------------------------------------------------
+   5.  Slideshow  (7.4)
+   -------------------------------------------------------------------------- */
+.slideshow {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #d9e6df;
+  box-shadow: 0 8px 20px rgba(20, 60, 45, 0.16);
+}
+
+.slide {
+  display: none;
+}
+
+.slide img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.fade {
+  animation: fadeEffect 1s ease-in-out;
+}
+
+@keyframes fadeEffect {
+  from { opacity: 0.25; }
+  to   { opacity: 1; }
+}
+
+.note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #63746a;
+}
+
+/* --------------------------------------------------------------------------
+   6.  Progress bar  (7.6 + extension, step 6)
+   -------------------------------------------------------------------------- */
+.progress-container {
+  background: #e0e0e0;
+  height: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: #4caf50;
+  height: 100%;
+  width: 0;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.progress-text {
+  margin: 10px 0 4px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #2f6b48;
+}
+
+.progress-message {
+  min-height: 22px;
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #b4451f;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+button {
+  font-family: inherit;
+}
+
+#join,
+.reset {
+  padding: 11px 22px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+#join {
+  background: #2f8f5b;
+  color: #ffffff;
+}
+
+#join:hover {
+  background: #24724a;
+}
+
+/* A disabled button must not look clickable */
+#join:disabled {
+  background: #a8b6ae;
+  color: #f2f5f3;
+  cursor: not-allowed;
+}
+
+.reset {
+  background: #6c7780;
+  color: #ffffff;
+}
+
+.reset:hover {
+  background: #57626b;
+}
+
+/* --------------------------------------------------------------------------
+   7.  Collapsible FAQ  (7.7, extension steps 7 and 9)
+   Each .faq-item holds one button and one panel, so the panels can open and
+   close independently.  max-height is animated instead of display, which is
+   what makes the movement smooth.
+   -------------------------------------------------------------------------- */
+.faq-item {
+  margin-bottom: 10px;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(20, 60, 45, 0.09);
+}
+
+.collapsible {
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  background: #2f8f5b;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: left;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.collapsible::after {
+  content: "+";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.collapsible.active::after {
+  content: "\2212";
+}
+
+.collapsible:hover {
+  background: #24724a;
+}
+
+.content {
+  display: none;
+  padding: 10px;
+  background: #f1f1f1;
+}
+
+/* Opened by lab7_ExerA.js */
+.content.active {
+  display: block;
+}
+
+.content p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #3f4d45;
+}
+
+/* --------------------------------------------------------------------------
+   8.  Footer
+   -------------------------------------------------------------------------- */
+.page-footer {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid #d5e0d9;
+  font-size: 13px;
+  color: #6a7a71;
+}
+
+.page-footer p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   9.  Responsive: the fixed menu becomes a bar across the top
+   -------------------------------------------------------------------------- */
+@media (max-width: 780px) {
+  .side-nav {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    transform: none;
+    display: flex;
+    align-items: stretch;
+    padding: 0;
+    border-radius: 0;
+    overflow-x: auto;
+  }
+
+  .side-nav-title {
+    display: none;
+  }
+
+  .side-nav a {
+    flex: 1 0 auto;
+    text-align: center;
+    border-top: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .side-nav a:hover,
+  .side-nav a:focus-visible {
+    padding-left: 16px;
+  }
+
+  .page {
+    margin-left: 0;
+    padding: 62px 18px 34px;
+  }
+
+  section {
+    scroll-margin-top: 56px;
+  }
+
+  .banner-text {
+    font-size: 22px;
+    white-space: normal;
+    width: 86%;
+    padding: 10px 14px;
+  }
+
+  .slideshow,
+  .slide img {
+    height: 200px;
+  }
+}
