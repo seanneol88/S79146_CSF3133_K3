@@ -5,6 +5,16 @@ a four-page website for the fictional consultancy **FutureTech Solutions**.
 
 Course: **CSF3133 Web Design** · Group **K3** · Matric no. **S79146**
 
+The folder is split so each piece stands on its own:
+
+| Folder | What it holds |
+| --- | --- |
+| *(root)* | the five chapter demonstrations (`first-bootstrap.html` … `themed-page.html`) and the `css/`, `js/`, `assets/` they load |
+| `exercise-8/` | the Lab Exercise 8 website — its own pages, `css/`, `js/` and images |
+| `problem-a/` | Additional Lab Exercise 8, Problem A (Pantai Permai Resort) |
+| `problem-b/` | Additional Lab Exercise 8, Problem B (TechZone Gadget Store) |
+
+
 ---
 
 ## Chapter demonstrations
@@ -36,23 +46,27 @@ from the vendored copy, so nothing on these pages reaches the network.
 
 ## Lab Exercise 8 — FutureTech Solutions
 
-A four-page website for an IT consultancy: **Home**, **About**, **Services** and
-**Contact**. The theme is the free Bootswatch *Flatly* build of Bootstrap 5.3.3,
-customised to the company's own colours, logo and copy.
+`exercise-8/` — a four-page website for an IT consultancy: **Home**, **About**,
+**Services** and **Contact**. The theme is the free Bootswatch *Flatly* build of
+Bootstrap 5.3.3, customised to the company's own colours, logo and copy.
+
+The folder is self-contained, so it can be served or zipped on its own: it
+carries its own copy of Bootstrap's CSS and bundle, its own `css/theme.css`,
+`js/site.js`, the icons and the images.
 
 | Page | Contents |
 | --- | --- |
-| `index.html` | Hero over a generated photograph, a statistics strip that counts up, a three-slide carousel of case studies, three service cards, a split image/text "why us" section and a closing call to action |
-| `about.html` | The company and its mission, the three rules the team works by, a milestone timeline and a call to action |
-| `services.html` | Six service cards — strategy, cloud, security, software, data, enablement — each deep-linked from the footer, plus a four-step process accordion |
-| `contact.html` | An enquiry form with Bootstrap validation (required name, e-mail, service, message and consent), a success alert, and the office address, telephone, e-mail and "what happens next" |
+| `exercise-8/index.html` | Hero over a generated photograph, a statistics strip that counts up, a three-slide carousel of case studies, three service cards, a split image/text "why us" section and a closing call to action |
+| `exercise-8/about.html` | The company and its mission, the three rules the team works by, a milestone timeline and a call to action |
+| `exercise-8/services.html` | Six service cards — strategy, cloud, security, software, data, enablement — each deep-linked from the footer, plus a four-step process accordion |
+| `exercise-8/contact.html` | An enquiry form with Bootstrap validation (required name, e-mail, service, message and consent), a success alert, and the office address, telephone, e-mail and "what happens next" |
 
 All four share the same navbar (with a collapsing menu below `lg`) and the same
 four-column footer, and they are responsive from 320px up.
 
 ### Customisation
 
-`css/theme.css` is the brand layer loaded after Bootstrap. It
+`exercise-8/css/theme.css` is the brand layer loaded after Bootstrap. It
 
 - redefines `--bs-primary`, `--bs-primary-rgb` and the link colours to the
   FutureTech indigo `#2b3da8`, with teal `#00b3a4` as the accent;
@@ -62,7 +76,7 @@ four-column footer, and they are responsive from 320px up.
   carousel caption, the accordion, the contact panel, the footer and the
   back-to-top button.
 
-`js/site.js` adds the behaviour the components do not cover: the footer year,
+`exercise-8/js/site.js` adds the behaviour the components do not cover: the footer year,
 the back-to-top button, the counting statistics, closing the mobile menu after a
 link is followed, and the contact form's validation and success alert.
 
@@ -70,29 +84,40 @@ link is followed, and the contact form's validation and success alert.
 
 ```
 Lab 8/
-├── index.html  about.html  services.html  contact.html
-├── first-bootstrap.html  responsive-image.html  typography.html
-├── forms.html  themed-page.html
+├── first-bootstrap.html          chapter demonstrations, at the root
+├── responsive-image.html
+├── typography.html
+├── forms.html
+├── themed-page.html
 ├── css/
-│   ├── bootstrap.min.css     Bootstrap 5.3.3, Bootswatch Flatly build
-│   ├── theme.css             FutureTech brand layer (used by the site)
-│   └── demo.css              chrome for the section demonstrations
+│   ├── bootstrap.min.css         Bootstrap 5.3.3, Bootswatch Flatly build
+│   └── demo.css                  chrome for the demonstrations
 ├── js/
-│   ├── bootstrap.bundle.min.js
-│   └── site.js
-├── assets/
-│   ├── icons/                14 Bootstrap Icons, inlined as currentColor SVG
-│   └── images/               logo.svg, hero.jpg, about.jpg, slide-*.jpg
-├── problem-a/                Additional Lab Exercise 8, Problem A
+│   └── bootstrap.bundle.min.js
+├── assets/images/                about.jpg, slide-*.jpg (props for 8.4 and 8.7)
+│
+├── exercise-8/                   Lab Exercise 8 — FutureTech Solutions
+│   ├── index.html  about.html  services.html  contact.html
+│   ├── css/
+│   │   ├── bootstrap.min.css     its own copy, so the folder stands alone
+│   │   └── theme.css             FutureTech brand layer
+│   ├── js/
+│   │   ├── bootstrap.bundle.min.js
+│   │   └── site.js
+│   └── assets/
+│       ├── icons/                14 Bootstrap Icons, inlined as currentColor SVG
+│       └── images/               logo.svg, hero.jpg, about.jpg, slide-*.jpg
+│
+├── problem-a/                    Additional Lab Exercise 8, Problem A
 │   ├── index.html
 │   ├── css/theme.css
 │   ├── js/theme.js
-│   └── assets/images/        resort-about.jpg, room-*.jpg
-└── problem-b/                Additional Lab Exercise 8, Problem B
+│   └── assets/images/            resort-about.jpg, room-*.jpg
+└── problem-b/                    Additional Lab Exercise 8, Problem B
     ├── store.html
     ├── css/theme.css
     ├── js/store.js
-    └── assets/images/        store-hero.jpg, product-*.jpg
+    └── assets/images/            store-hero.jpg, product-*.jpg
 ```
 
 The chapter pages and the FutureTech site are local: no CDN, no web fonts, no
@@ -171,14 +196,16 @@ the total, and a Bootstrap toast for each item added.
 
 ## Viewing the pages
 
-Open `index.html` in a browser, or serve the folder and follow the links:
+Serve the repository root and follow the links:
 
 ```
 python3 -m http.server 8000
-# then http://localhost:8000/Lab%208/index.html
+# exercise site:   http://localhost:8000/Lab%208/exercise-8/index.html
+# demonstrations:  http://localhost:8000/Lab%208/first-bootstrap.html
 ```
 
-The demonstration pages are reachable from the dark bar at the top of each one.
+Each demonstration page has a dark bar across the top linking to the other four
+and to the exercise site.
 
 ## Validation
 
