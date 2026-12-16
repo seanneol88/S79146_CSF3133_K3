@@ -74,7 +74,13 @@
         "responsive-image.html",
         "typography.html",
         "forms.html",
-        "themed-page.html",
+        "themed-page.html"
+      ]
+    },
+    "Lab 8/exercise-8": {
+      "title": "Lab 8 · Exercise 8 — FutureTech Solutions",
+      "description": "Lab Exercise 8 as its own project folder: the four-page website for the fictional consultancy FutureTech Solutions, kept separate from the chapter demonstrations so it can be handed in or served on its own. Home, About, Services and Contact, on the Bootswatch Flatly theme with an indigo and teal palette in `css/theme.css`, Bootstrap Icons inlined as SVG, and `js/site.js` for the counting statistics, the back-to-top button and the contact form's validation. Self-contained: its own Bootstrap copy, images and script.",
+      "order": [
         "index.html",
         "about.html",
         "services.html",
@@ -410,6 +416,26 @@
       "title": "KampusFit Club — Membership Page",
       "description": "A club page built from the brief: a full-width banner with a semi-transparent title overlay, a fixed side menu with smooth scrolling that clears the content, the coach's profile card with a round photograph and three social links, and a sign-up form on a background image whose progress bar moves 25% for each of the four completed fields and says “Ready to submit!” at 100%. Split across `lab7_ExerB.html`, `lab7_ExerB.css` and `lab7_ExerB.js`."
     },
+    "Lab 8/exercise-8/index.html": {
+      "tag": "Exercise 8",
+      "title": "FutureTech Solutions — Home",
+      "description": "Lab Exercise 8: the home page of a fictional IT consultancy — a photographic hero with a statistics strip that counts up, a three-slide Bootstrap carousel of case studies, three service cards with inline Bootstrap Icons, a split image and text section and a closing call to action. Built on the Bootswatch Flatly theme, recoloured to a FutureTech indigo and teal palette in `css/theme.css`."
+    },
+    "Lab 8/exercise-8/about.html": {
+      "tag": "Exercise 8",
+      "title": "FutureTech Solutions — About",
+      "description": "The company and its mission, the three rules the team works by, and a milestone timeline from a two-person helpdesk in 2016 to forty delivered projects — with a two column image and text block and a call to action."
+    },
+    "Lab 8/exercise-8/services.html": {
+      "tag": "Exercise 8",
+      "title": "FutureTech Solutions — Services",
+      "description": "Six service cards — IT strategy, cloud migration, cybersecurity, software delivery, data and reporting, and team enablement — each deep-linked from the footer, followed by a four-step process accordion built on Bootstrap's collapse component."
+    },
+    "Lab 8/exercise-8/contact.html": {
+      "tag": "Exercise 8",
+      "title": "FutureTech Solutions — Contact",
+      "description": "An enquiry form driven by Bootstrap's client-side validation: required name, e-mail, service, message and consent, `.invalid-feedback` messages until each field is right, and a success alert shown by `js/site.js` — beside the office address, telephone, e-mail and what happens next."
+    },
     "Lab 8/first-bootstrap.html": {
       "tag": "8.3",
       "title": "First Bootstrap Page",
@@ -434,26 +460,6 @@
       "tag": "8.7",
       "title": "Using a Theme",
       "description": "How a downloaded theme is laid out (`css/`, `js/`, `assets/`), how the CDN `<link>` is replaced by the local files, how `--bs-primary` plus `--bs-primary-rgb` recolour Bootstrap's components and utilities, and a page that runs on nothing but `bootstrap.min.css` and `theme.css`."
-    },
-    "Lab 8/index.html": {
-      "tag": "Exercise 8",
-      "title": "FutureTech Solutions — Home",
-      "description": "Lab Exercise 8: the home page of a fictional IT consultancy — a photographic hero with a statistics strip that counts up, a three-slide Bootstrap carousel of case studies, three service cards with inline Bootstrap Icons, a split image and text section and a closing call to action. Built on the Bootswatch Flatly theme, recoloured to a FutureTech indigo and teal palette in `css/theme.css`."
-    },
-    "Lab 8/about.html": {
-      "tag": "Exercise 8",
-      "title": "FutureTech Solutions — About",
-      "description": "The company and its mission, the three rules the team works by, and a milestone timeline from a two-person helpdesk in 2016 to forty delivered projects — with a two column image and text block and a call to action."
-    },
-    "Lab 8/services.html": {
-      "tag": "Exercise 8",
-      "title": "FutureTech Solutions — Services",
-      "description": "Six service cards — IT strategy, cloud migration, cybersecurity, software delivery, data and reporting, and team enablement — each deep-linked from the footer, followed by a four-step process accordion built on Bootstrap's collapse component."
-    },
-    "Lab 8/contact.html": {
-      "tag": "Exercise 8",
-      "title": "FutureTech Solutions — Contact",
-      "description": "An enquiry form driven by Bootstrap's client-side validation: required name, e-mail, service, message and consent, `.invalid-feedback` messages until each field is right, and a success alert shown by `js/site.js` — beside the office address, telephone, e-mail and what happens next."
     },
     "Lab 8/problem-a/index.html": {
       "tag": "Problem A",
@@ -527,26 +533,30 @@
     "Lab 7/photo3.jpg",
     "Lab 7/profile.jpg",
     "Lab 7/rowan-atkinson.jpg",
-    "Lab 8/assets/icons/arrow-right.svg",
-    "Lab 8/assets/icons/briefcase.svg",
-    "Lab 8/assets/icons/check2-circle.svg",
-    "Lab 8/assets/icons/cloud-check.svg",
-    "Lab 8/assets/icons/code-slash.svg",
-    "Lab 8/assets/icons/cpu.svg",
-    "Lab 8/assets/icons/envelope.svg",
-    "Lab 8/assets/icons/geo-alt.svg",
-    "Lab 8/assets/icons/graph-up-arrow.svg",
-    "Lab 8/assets/icons/lightbulb.svg",
-    "Lab 8/assets/icons/people.svg",
-    "Lab 8/assets/icons/rocket-takeoff.svg",
-    "Lab 8/assets/icons/shield-check.svg",
-    "Lab 8/assets/icons/telephone.svg",
     "Lab 8/assets/images/about.jpg",
-    "Lab 8/assets/images/hero.jpg",
-    "Lab 8/assets/images/logo.svg",
     "Lab 8/assets/images/slide-cloud.jpg",
     "Lab 8/assets/images/slide-data.jpg",
     "Lab 8/assets/images/slide-security.jpg",
+    "Lab 8/exercise-8/assets/icons/arrow-right.svg",
+    "Lab 8/exercise-8/assets/icons/briefcase.svg",
+    "Lab 8/exercise-8/assets/icons/check2-circle.svg",
+    "Lab 8/exercise-8/assets/icons/cloud-check.svg",
+    "Lab 8/exercise-8/assets/icons/code-slash.svg",
+    "Lab 8/exercise-8/assets/icons/cpu.svg",
+    "Lab 8/exercise-8/assets/icons/envelope.svg",
+    "Lab 8/exercise-8/assets/icons/geo-alt.svg",
+    "Lab 8/exercise-8/assets/icons/graph-up-arrow.svg",
+    "Lab 8/exercise-8/assets/icons/lightbulb.svg",
+    "Lab 8/exercise-8/assets/icons/people.svg",
+    "Lab 8/exercise-8/assets/icons/rocket-takeoff.svg",
+    "Lab 8/exercise-8/assets/icons/shield-check.svg",
+    "Lab 8/exercise-8/assets/icons/telephone.svg",
+    "Lab 8/exercise-8/assets/images/about.jpg",
+    "Lab 8/exercise-8/assets/images/hero.jpg",
+    "Lab 8/exercise-8/assets/images/logo.svg",
+    "Lab 8/exercise-8/assets/images/slide-cloud.jpg",
+    "Lab 8/exercise-8/assets/images/slide-data.jpg",
+    "Lab 8/exercise-8/assets/images/slide-security.jpg",
     "Lab 8/problem-a/assets/images/resort-about.jpg",
     "Lab 8/problem-a/assets/images/room-deluxe.jpg",
     "Lab 8/problem-a/assets/images/room-family.jpg",
