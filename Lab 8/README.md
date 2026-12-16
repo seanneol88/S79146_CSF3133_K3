@@ -209,8 +209,34 @@ and to the exercise site.
 
 ## Validation
 
-All eleven pages pass the Nu rule set offline (`html-validate`, recommended
-preset plus the WCAG rules) with no errors. The W3C Markup and CSS validation
-screenshots from the live GitHub Pages URLs — for the FutureTech site, for
-Problem A (`index.html` and `css/theme.css`) and for Problem B (`store.html` and
-`css/theme.css`) — are filed here once the pages are published.
+### Lab Exercise 8 — filed screenshots
+
+The four pages were checked with the W3C Nu checker (vnu 26.12.12) and the
+results are stored beside them, named `<page> validation.png`:
+
+| Screenshot | Page | Result |
+| --- | --- | --- |
+| `index validation.png` | `exercise-8/index.html` | No errors or warnings to show |
+| `about validation.png` | `exercise-8/about.html` | No errors or warnings to show |
+| `services validation.png` | `exercise-8/services.html` | No errors or warnings to show |
+| `contact validation.png` | `exercise-8/contact.html` | No errors or warnings to show |
+
+### Everything else in this folder
+
+The five chapter demonstrations and the two additional problems were checked
+against their live GitHub Pages URLs with the same checker; every page returns
+`"messages": []`. The style sheets were checked at the W3C CSS validator, CSS
+level 3:
+
+| Style sheet | Result |
+| --- | --- |
+| `exercise-8/css/theme.css` | No Error Found |
+| `problem-a/css/theme.css` | No Error Found |
+| `problem-b/css/theme.css` | No Error Found |
+
+The only messages reported are the validator's standard notes — CSS variables
+"not statically checked" where the theme overrides Bootstrap's custom
+properties, and one vendor-extension note for `-apple-system` in a font stack.
+
+All eleven pages also pass the Nu rule set offline (`html-validate`,
+recommended preset plus the WCAG rules) with no errors.

@@ -311,9 +311,13 @@ S79146_CSF3133_K3/
 │   │   ├── bootstrap.min.css
 │   │   └── demo.css
 │   ├── exercise-8/
+│   │   ├── about validation.png
 │   │   ├── about.html
+│   │   ├── contact validation.png
 │   │   ├── contact.html
+│   │   ├── index validation.png
 │   │   ├── index.html
+│   │   ├── services validation.png
 │   │   ├── services.html
 │   │   ├── assets/
 │   │   │   ├── icons/
@@ -450,6 +454,18 @@ for the markup (both "No errors or warnings to show"), and
 `food css validation.png` and `shop css validation.png` for the style sheets
 (CSS level 3 + SVG, both "Congratulations! No Error Found").
 
+Lab 8's four exercise pages are filed with Nu screenshots:
+`index validation.png`, `about validation.png`, `services validation.png` and
+`contact validation.png`, all reading "Document checking completed. No errors
+or warnings to show." The remaining seven pages — the five chapter
+demonstrations and the two additional problems — were checked against the live
+GitHub Pages URLs, and the three style sheets (`exercise-8/css/theme.css`,
+`problem-a/css/theme.css`, `problem-b/css/theme.css`) at the W3C CSS validator:
+every HTML page returned `"messages": []` and each sheet "No Error Found" at
+CSS level 3. The Problem B page was checked again after two fixes — a
+`role="dialog"` on the cart modal and a comment that contained a double hyphen
+— and is clean.
+
 | Screenshot | Page checked |
 | --- | --- |
 | [`Lab 1/Validation_ExerA.png`](Lab%201/Validation_ExerA.png) | Lab 1 — Exercise A |
@@ -484,6 +500,10 @@ for the markup (both "No errors or warnings to show"), and
 | [`Lab 6/grade F.png`](Lab%206/grade%20F.png) | Lab 6 — Grade Calculator, grade F (0) |
 | [`Lab 7/lab7_ExerA validation.png`](Lab%207/lab7_ExerA%20validation.png) | Lab 7 — Problem A (EcoKampus Volunteer Day) |
 | [`Lab 7/lab7_ExerB validation.png`](Lab%207/lab7_ExerB%20validation.png) | Lab 7 — Problem B (KampusFit Club) |
+| [`Lab 8/exercise-8/index validation.png`](Lab%208/exercise-8/index%20validation.png) | Lab 8 — Exercise 8, Home |
+| [`Lab 8/exercise-8/about validation.png`](Lab%208/exercise-8/about%20validation.png) | Lab 8 — Exercise 8, About |
+| [`Lab 8/exercise-8/services validation.png`](Lab%208/exercise-8/services%20validation.png) | Lab 8 — Exercise 8, Services |
+| [`Lab 8/exercise-8/contact validation.png`](Lab%208/exercise-8/contact%20validation.png) | Lab 8 — Exercise 8, Contact |
 
 ---
 
