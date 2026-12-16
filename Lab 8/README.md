@@ -207,6 +207,23 @@ python3 -m http.server 8000
 Each demonstration page has a dark bar across the top linking to the other four
 and to the exercise site.
 
+## Submission bundles
+
+Each piece is packaged so it runs as soon as the folder is unzipped — the pages,
+the styles and scripts they load, the images, and the Nu screenshot as evidence.
+
+| Archive | Folder inside | Contents |
+| --- | --- | --- |
+| `Lab8_Exer_Submission.zip` | `Lab8_Exer/` | the four FutureTech pages, `css/bootstrap.min.css` + `theme.css`, `js/bootstrap.bundle.min.js` + `site.js`, the 14 icons, six images, and the four `<page> validation.png` screenshots |
+| `Lab8_ExerA_Submission.zip` | `Lab8_ExerA/` | `index.html`, `css/theme.css`, `js/theme.js`, the four resort photographs, and `validation.png` |
+| `Lab8_ExerB_Submission.zip` | `Lab8_ExerB/` | `store.html`, `css/theme.css`, `js/store.js`, the four product photographs, and `validation.png` |
+
+The exercise bundle carries its own Bootstrap, so it renders offline; the two
+problem bundles follow their handout and load Bootstrap 5 and the Google Fonts
+from the CDN, so they need a connection for the styling but work as plain files
+otherwise. Each archive was unzipped and re-checked: every relative reference
+resolves and all pages still pass `html-validate` with no errors.
+
 ## Validation
 
 ### Lab Exercise 8 — filed screenshots
@@ -229,10 +246,18 @@ that loads Bootstrap 5 and the Google Fonts from their CDNs, so the screenshot
 also confirms the CDN `<link>` elements sit where they should: Bootstrap first,
 then the fonts, then `css/theme.css`.
 
+### Problem B — filed screenshot
+
+`problem-b/store validation.png` is the Nu result for `problem-b/store.html`,
+again "No errors or warnings to show". Since the exercise begins by breaking the
+page on purpose, the top of the pasted source doubles as evidence of the fixes:
+Bootstrap's stylesheet now loads before `css/theme.css` and the CDN file name is
+no longer truncated.
+
 ### Everything else in this folder
 
-The five chapter demonstrations and Problem B were checked against their live
-GitHub Pages URLs with the same checker; every page returns `"messages": []`. The style sheets were checked at the W3C CSS validator, CSS
+The five chapter demonstrations were checked against their live GitHub Pages
+URLs with the same checker; every page returns `"messages": []`. The style sheets were checked at the W3C CSS validator, CSS
 level 3:
 
 | Style sheet | Result |
