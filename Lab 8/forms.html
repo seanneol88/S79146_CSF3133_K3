@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Section 8.6 &mdash; Forms | Lab Module 8</title>
+  <meta name="description" content="Lab Module 8 demonstration page for section 8.6: Forms.">
+
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+  <!-- Demonstration navigation, styled by css/demo.css -->
+  <div class="demo-bar py-2">
+    <div class="container d-flex flex-wrap align-items-center gap-3">
+      <span class="small text-uppercase fw-bold text-white-50">Lab Module 8</span>
+      <a class="" href="first-bootstrap.html">8.3 First Bootstrap page</a>
+      <a class="" href="responsive-image.html">8.4 Responsive images</a>
+      <a class="" href="typography.html">8.5 Typography</a>
+      <a class="current" href="forms.html">8.6 Forms</a>
+      <a class="" href="themed-page.html">8.7 Using a theme</a>
+      <a class="fw-bold text-white" href="index.html">FutureTech site &rarr;</a>
+    </div>
+  </div>
+
+  <main>
+    <header class="bg-white border-bottom py-4">
+      <div class="container">
+        <p class="text-uppercase text-secondary small fw-bold mb-1">Lab Module 8 &middot; Bootstrap</p>
+        <h1 class="display-6 fw-bold mb-2">Section 8.6: Forms</h1>
+        <p class="lead text-secondary mb-0">Layouts, input types, validation states and the complete example from section 8.6. Field-only groups are marked up as <code>&lt;div&gt;</code>s; the two demonstrations that submit are real <code>&lt;form&gt;</code> elements.</p>
+      </div>
+    </header>
+
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">8.6.1 &nbsp;A basic field</h2>
+        <p class="demo-note">
+          <code>.form-label</code> on the label, <code>.form-control</code> on the input,
+          each pair wrapped in a <code>.mb-3</code> for spacing.
+        </p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="mb-0">
+              <label class="form-label" for="q-name">Name</label>
+              <input class="form-control" type="text" id="q-name" placeholder="Your name">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-0">
+              <label class="form-label" for="q-email">E-mail address</label>
+              <input class="form-control" type="email" id="q-email" placeholder="you@example.com">
+              <div class="form-text">We never share your address.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">8.6.2 &nbsp;Vertical, horizontal and inline layouts</h2>
+
+        <div class="row g-4 mt-2">
+          <div class="col-lg-4">
+            <h3 class="h6 text-uppercase text-secondary">Vertical (the default)</h3>
+            <form>
+              <div class="mb-3">
+                <label class="form-label" for="v-email">E-mail</label>
+                <input class="form-control" type="email" id="v-email">
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="v-pass">Password</label>
+                <input class="form-control" type="password" id="v-pass">
+              </div>
+              <button class="btn btn-primary" type="submit">Sign in</button>
+            </form>
+          </div>
+
+          <div class="col-lg-4">
+            <h3 class="h6 text-uppercase text-secondary">Horizontal</h3>
+            <form>
+              <div class="row mb-3">
+                <label class="col-sm-2 col-form-label" for="h-email">E-mail</label>
+                <div class="col-sm-10">
+                  <input class="form-control" type="email" id="h-email">
+                </div>
+              </div>
+              <div class="row mb-3">
+                <label class="col-sm-2 col-form-label" for="h-pass">Password</label>
+                <div class="col-sm-10">
+                  <input class="form-control" type="password" id="h-pass">
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Sign in</button>
+            </form>
+          </div>
+
+          <div class="col-lg-4">
+            <h3 class="h6 text-uppercase text-secondary">Inline</h3>
+            <form class="d-flex" role="search">
+              <label class="visually-hidden" for="i-search">Search</label>
+              <input class="form-control me-2" type="search" id="i-search" placeholder="Search">
+              <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">8.6.3 &ndash; 8.6.4 &nbsp;Input types and textarea</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="t-text">Text</label>
+            <input class="form-control" type="text" id="t-text" placeholder="Aina Zulkifli">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="t-email">E-mail</label>
+            <input class="form-control" type="email" id="t-email" placeholder="aina@example.com">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="t-pass">Password</label>
+            <input class="form-control" type="password" id="t-pass" value="secret123">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="t-file">File</label>
+            <input class="form-control" type="file" id="t-file">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="t-number">Number</label>
+            <input class="form-control" type="number" id="t-number" value="12" min="1" max="50">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="t-date">Date</label>
+            <input class="form-control" type="date" id="t-date" value="2026-11-02">
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="t-message">Message</label>
+            <textarea class="form-control" id="t-message" rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">8.6.5 &nbsp;Select menus</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="s-service">Choose a service</label>
+            <select class="form-select" id="s-service">
+              <option selected>Open this select menu</option>
+              <option value="1">IT strategy</option>
+              <option value="2">Cloud migration</option>
+              <option value="3">Cybersecurity</option>
+              <option value="4">Software delivery</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="s-size">Multiple?</label>
+            <select class="form-select" id="s-size" multiple size="4">
+              <option selected>One</option>
+              <option>Two</option>
+              <option>Three</option>
+              <option>Four</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">8.6.6 &nbsp;Validation states</h2>
+        <p class="demo-note">
+          <code>.is-valid</code> / <code>.is-invalid</code> turn the field green or red;
+          <code>.valid-feedback</code> / <code>.invalid-feedback</code> hold the message.
+        </p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="val-user">Username</label>
+            <input class="form-control is-valid" type="text" id="val-user" value="aina.z">
+            <div class="valid-feedback">Looks good!</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="val-pass">Password</label>
+            <input class="form-control is-invalid" type="password" id="val-pass" value="123">
+            <div class="invalid-feedback">Please choose a stronger password.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">8.6.7 &nbsp;Checkboxes and radios</h2>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="cb-news" checked>
+              <label class="form-check-label" for="cb-news">Send me the quarterly newsletter</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="cb-disabled" disabled>
+              <label class="form-check-label" for="cb-disabled">Disabled checkbox</label>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="exampleRadios"
+                     id="radio-a" value="option1" checked>
+              <label class="form-check-label" for="radio-a">Option one</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="exampleRadios"
+                     id="radio-b" value="option2">
+              <label class="form-check-label" for="radio-b">Option two</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="exampleRadios"
+                     id="radio-c" value="option3">
+              <label class="form-check-label" for="radio-c">Option three</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">8.6.8 &nbsp;Input groups</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="ig-user">Username</label>
+            <div class="input-group">
+              <span class="input-group-text" id="ig-at">@</span>
+              <input class="form-control" type="text" id="ig-user"
+                     aria-describedby="ig-at" placeholder="username">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="ig-amount">Budget</label>
+            <div class="input-group">
+              <span class="input-group-text">RM</span>
+              <input class="form-control" type="number" id="ig-amount" value="15000">
+              <span class="input-group-text">.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">8.6.9 &nbsp;Floating labels</h2>
+        <p class="demo-note">
+          Inside <code>.form-floating</code> the input comes <strong>before</strong> the
+          label; the label sits in the field until you type.
+        </p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input class="form-control" type="email" id="f-email" placeholder="name@example.com">
+              <label for="f-email">E-mail address</label>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-floating">
+              <select class="form-select" id="f-select">
+                <option selected>Choose a service</option>
+                <option value="1">IT strategy</option>
+                <option value="2">Cloud migration</option>
+              </select>
+              <label for="f-select">Service</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">8.6.10 &nbsp;Disabled and read-only</h2>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label" for="d-disabled">Disabled</label>
+            <input class="form-control" type="text" id="d-disabled" value="Cannot be edited" disabled>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="d-readonly">Read-only</label>
+            <input class="form-control" type="text" id="d-readonly" value="Copy this value" readonly>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="d-plain">Plain text</label>
+            <input class="form-control-plaintext" type="text" id="d-plain" value="Read-only text" readonly>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">8.6.11 &nbsp;The complete example</h2>
+        <div class="demo-surface">
+          <form class="w-100 demo-narrow">
+            <h3 class="h4 mb-3">Sign in</h3>
+            <div class="mb-3">
+              <label class="form-label" for="x-email">E-mail address</label>
+              <input class="form-control" type="email" id="x-email" placeholder="name@example.com" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="x-pass">Password</label>
+              <input class="form-control" type="password" id="x-pass" required>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="x-remember">
+              <label class="form-check-label" for="x-remember">Remember me</label>
+            </div>
+            <button class="btn btn-primary mt-3" type="submit">Sign in</button>
+          </form>
+        </div>
+        <p class="demo-note mt-3 mb-0">
+          Widened to <code>.container.mt-5</code> in the handout's full listing; the
+          structure is identical.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-top py-4 mt-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="small text-secondary mb-0">CSF3133 &middot; Lab Module 8 &middot; Section 8.6</p>
+      <p class="small mb-0"><a href="index.html">FutureTech Solutions site</a></p>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

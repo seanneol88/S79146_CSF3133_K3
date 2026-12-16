@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Section 8.4 &mdash; Responsive images | Lab Module 8</title>
+  <meta name="description" content="Lab Module 8 demonstration page for section 8.4: Responsive images.">
+
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+  <!-- Demonstration navigation, styled by css/demo.css -->
+  <div class="demo-bar py-2">
+    <div class="container d-flex flex-wrap align-items-center gap-3">
+      <span class="small text-uppercase fw-bold text-white-50">Lab Module 8</span>
+      <a class="" href="first-bootstrap.html">8.3 First Bootstrap page</a>
+      <a class="current" href="responsive-image.html">8.4 Responsive images</a>
+      <a class="" href="typography.html">8.5 Typography</a>
+      <a class="" href="forms.html">8.6 Forms</a>
+      <a class="" href="themed-page.html">8.7 Using a theme</a>
+      <a class="fw-bold text-white" href="index.html">FutureTech site &rarr;</a>
+    </div>
+  </div>
+
+  <main>
+    <header class="bg-white border-bottom py-4">
+      <div class="container">
+        <p class="text-uppercase text-secondary small fw-bold mb-1">Lab Module 8 &middot; Bootstrap</p>
+        <h1 class="display-6 fw-bold mb-2">Section 8.4: Responsive images</h1>
+        <p class="lead text-secondary mb-0">The same photograph, with and without <code>.img-fluid</code>, and what happens inside a grid.</p>
+      </div>
+    </header>
+
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">Why the image needs <code>.img-fluid</code></h2>
+        <p class="text-secondary">
+          A photograph is wider than a phone. Without a rule capping its width it
+          pushes the layout sideways and the page scrolls horizontally.
+          <code>.img-fluid</code> applies <code>max-width: 100%</code> and
+          <code>height: auto</code>, so the browser shrinks it to the column and keeps
+          the proportions.
+        </p>
+
+        <div class="row g-4 align-items-start">
+          <div class="col-md-6">
+            <p class="fw-bold mb-2">Without <code>.img-fluid</code></p>
+            <div class="overflow-hidden">
+              <div class="demo-box">
+                <img src="assets/images/slide-data.jpg" alt="Bar chart illustration">
+              </div>
+            </div>
+            <p class="demo-note mb-0 mt-2">
+              The 1200&nbsp;px file ignores the 320&nbsp;px frame and is cut off at the
+              dashed border.
+            </p>
+          </div>
+
+          <div class="col-md-6">
+            <p class="fw-bold mb-2">With <code>.img-fluid</code></p>
+            <div class="demo-box">
+              <img src="assets/images/slide-data.jpg" class="img-fluid" alt="Bar chart illustration">
+            </div>
+            <p class="demo-note mb-0 mt-2">
+              Same file, scaled to the frame width: <code>max-width: 100%; height: auto;</code>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">In a grid</h2>
+        <p class="text-secondary">
+          Three images in a <code>.row</code>. Resize the browser: the columns stack on
+          a phone and the images follow the column width, never the file width.
+        </p>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <img src="assets/images/slide-data.jpg" class="img-fluid rounded" alt="Data platform illustration">
+            <p class="demo-note mt-2 mb-0">Data platform</p>
+          </div>
+          <div class="col-md-4">
+            <img src="assets/images/slide-cloud.jpg" class="img-fluid rounded" alt="Cloud migration illustration">
+            <p class="demo-note mt-2 mb-0">Cloud migration</p>
+          </div>
+          <div class="col-md-4">
+            <img src="assets/images/slide-security.jpg" class="img-fluid rounded" alt="Security review illustration">
+            <p class="demo-note mt-2 mb-0">Security review</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">The rule behind it</h2>
+        <pre class="bg-light border rounded p-3 mb-2"><code>.img-fluid {
+  max-width: 100%;
+  height: auto;
+}</code></pre>
+        <p class="demo-note mb-0">
+          Everything else in the utility &mdash; <code>.rounded</code>,
+          <code>.shadow-sm</code>, <code>.w-50</code> &mdash; is decoration on top of that
+          one rule.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-top py-4 mt-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="small text-secondary mb-0">CSF3133 &middot; Lab Module 8 &middot; Section 8.4</p>
+      <p class="small mb-0"><a href="index.html">FutureTech Solutions site</a></p>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
