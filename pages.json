@@ -68,7 +68,7 @@
     },
     "Lab 8": {
       "title": "Lab 8 — Bootstrap & a Themed Website",
-      "description": "Bootstrap 5 worked through section by section — the 12-column grid and ready-made components (§8.1–8.2), a first complete page (§8.3), `.img-fluid` (§8.4), the typography utilities (§8.5), the form layouts and validation states (§8.6) and how a downloaded theme is structured and recoloured (§8.7) — followed by Lab Exercise 8: a four-page website for the fictional consultancy **FutureTech Solutions**, built on the Bootswatch Flatly theme with an indigo and teal palette, local images, inline Bootstrap Icons and a `js/site.js` layer for the carousel-free extras.",
+      "description": "Bootstrap 5 worked through section by section — the 12-column grid and ready-made components (§8.1–8.2), a first complete page (§8.3), `.img-fluid` (§8.4), the typography utilities (§8.5), the form layouts and validation states (§8.6) and how a downloaded theme is structured and recoloured (§8.7) — followed by Lab Exercise 8: a four-page website for the fictional consultancy FutureTech Solutions, built on the Bootswatch Flatly theme with an indigo and teal palette, local images, inline Bootstrap Icons, and a `js/site.js` layer for the counting statistics, the back-to-top button and the contact form's validation.",
       "order": [
         "first-bootstrap.html",
         "responsive-image.html",
@@ -80,6 +80,14 @@
         "services.html",
         "contact.html"
       ]
+    },
+    "Lab 8/problem-a": {
+      "title": "Lab 8 · Problem A — Pantai Permai Resort",
+      "description": "Additional Lab Exercise 8, Problem A: a one-page website for a fictional beach resort in Kuala Terengganu, built on Bootstrap 5 from a CDN with its own `css/theme.css` and `js/theme.js` — a sticky navbar with a working toggler, a three-slide hero carousel, the About section on the 12-column grid with an `.img-fluid` picture, three room cards on `row-cols`, a validated booking form, a modal, an FAQ accordion and the sand-and-sea palette from the handout."
+    },
+    "Lab 8/problem-b": {
+      "title": "Lab 8 · Problem B — TechZone Gadget Store",
+      "description": "Additional Lab Exercise 8, Problem B: eighteen faults in the supplied `store.html` and `css/theme.css` found, listed with the handout's line numbers in an HTML comment, and corrected — then the page extended with `header`/`main`/`footer`, a cover header, an active nav link, product cards on `row-cols`, two Google Fonts, and a cart in `js/store.js` with a navbar badge, a total in a modal and a toast per item."
     }
   },
   "gallery": {
@@ -446,6 +454,16 @@
       "tag": "Exercise 8",
       "title": "FutureTech Solutions — Contact",
       "description": "An enquiry form driven by Bootstrap's client-side validation: required name, e-mail, service, message and consent, `.invalid-feedback` messages until each field is right, and a success alert shown by `js/site.js` — beside the office address, telephone, e-mail and what happens next."
+    },
+    "Lab 8/problem-a/index.html": {
+      "tag": "Problem A",
+      "title": "Pantai Permai Resort",
+      "description": "The eight numbered parts of the brief, in order: page setup with Bootstrap 5 from the CDN, a sticky navbar with a logo and a working toggler, a three-slide carousel with `background-size: cover` gradients, the About section on the 12-column grid, three room cards on `row-cols-1 row-cols-md-3 g-4` with badges, prices and buttons, a booking form with `novalidate` and `needs-validation`, a modal and an FAQ accordion, and the `:root` theme overrides plus a branded `.btn-brand`. Behaviour lives in `js/theme.js`: footer year, menu closing, scroll-spy, check-out after check-in and the success alert."
+    },
+    "Lab 8/problem-b/store.html": {
+      "tag": "Problem B",
+      "title": "TechZone Gadget Store — Debug & Extend",
+      "description": "Eighteen errors found and fixed — the missing viewport tag, `rel=\"stylesheets\"`, the truncated CDN file name, the theme loaded before Bootstrap, the script in `<head>` and pointing at `bootstrap.min.js`, the missing `navbar-expand-lg`, Bootstrap 4 `data-toggle`/`data-target`, a `.row` outside a `.container`, `col-md-13`, an image without `.img-fluid` or `alt`, the invented `btn-primary-btn` and `form-controls` classes, `root` instead of `:root`, two missing semicolons, `centre`, `.card:hovered` and a missing `--bs-primary-rgb`. Then extended with `header`/`main`/`footer`, a cover background, an active nav link, product cards on `row-cols`, two Google Fonts and a cart in `js/store.js`."
     }
   },
   "images": {
@@ -480,7 +498,14 @@
     "Lab 6/grade C.png": "Lab 6 · Grade Calculator — grade C (63.5, orange)",
     "Lab 6/grade F.png": "Lab 6 · Grade Calculator — grade F (0, red)",
     "Lab 7/lab7_ExerA validation.png": "Lab 7 · Problem A (EcoKampus Volunteer Day)",
-    "Lab 7/lab7_ExerB validation.png": "Lab 7 · Problem B (KampusFit Club)"
+    "Lab 7/lab7_ExerB validation.png": "Lab 7 · Problem B (KampusFit Club)",
+    "Lab 8/problem-a/assets/images/resort-about.jpg": "Lab 8/problem-a/assets/images · Resort About",
+    "Lab 8/problem-a/assets/images/room-deluxe.jpg": "Lab 8/problem-a/assets/images · Room Deluxe",
+    "Lab 8/problem-a/assets/images/room-family.jpg": "Lab 8/problem-a/assets/images · Room Family",
+    "Lab 8/problem-a/assets/images/room-sea.jpg": "Lab 8/problem-a/assets/images · Room Sea",
+    "Lab 8/problem-b/assets/images/product-hub.jpg": "Lab 8/problem-b/assets/images · Product Hub",
+    "Lab 8/problem-b/assets/images/product-mouse.jpg": "Lab 8/problem-b/assets/images · Product Mouse",
+    "Lab 8/problem-b/assets/images/product-stand.jpg": "Lab 8/problem-b/assets/images · Product Stand"
   },
   "decorative": [
     "Lab 6/paper.png",
@@ -521,6 +546,14 @@
     "Lab 8/assets/images/logo.svg",
     "Lab 8/assets/images/slide-cloud.jpg",
     "Lab 8/assets/images/slide-data.jpg",
-    "Lab 8/assets/images/slide-security.jpg"
+    "Lab 8/assets/images/slide-security.jpg",
+    "Lab 8/problem-a/assets/images/resort-about.jpg",
+    "Lab 8/problem-a/assets/images/room-deluxe.jpg",
+    "Lab 8/problem-a/assets/images/room-family.jpg",
+    "Lab 8/problem-a/assets/images/room-sea.jpg",
+    "Lab 8/problem-b/assets/images/product-hub.jpg",
+    "Lab 8/problem-b/assets/images/product-mouse.jpg",
+    "Lab 8/problem-b/assets/images/product-stand.jpg",
+    "Lab 8/problem-b/assets/images/store-hero.jpg"
   ]
 }

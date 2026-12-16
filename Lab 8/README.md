@@ -80,12 +80,94 @@ Lab 8/
 ├── js/
 │   ├── bootstrap.bundle.min.js
 │   └── site.js
-└── assets/
-    ├── icons/                14 Bootstrap Icons, inlined as currentColor SVG
-    └── images/               logo.svg, hero.jpg, about.jpg, slide-*.jpg
+├── assets/
+│   ├── icons/                14 Bootstrap Icons, inlined as currentColor SVG
+│   └── images/               logo.svg, hero.jpg, about.jpg, slide-*.jpg
+├── problem-a/                Additional Lab Exercise 8, Problem A
+│   ├── index.html
+│   ├── css/theme.css
+│   ├── js/theme.js
+│   └── assets/images/        resort-about.jpg, room-*.jpg
+└── problem-b/                Additional Lab Exercise 8, Problem B
+    ├── store.html
+    ├── css/theme.css
+    ├── js/store.js
+    └── assets/images/        store-hero.jpg, product-*.jpg
 ```
 
-Everything is local: no CDN, no web fonts, no external scripts.
+The chapter pages and the FutureTech site are local: no CDN, no web fonts, no
+external scripts. The two additional-exercise folders follow their handout and
+load Bootstrap 5 and the Google Fonts from a CDN, then their own
+`css/theme.css` and `js/*.js` after it — exactly the order the brief asks for.
+
+## Additional Lab Exercise 8
+
+Two further problems from the additional handout. Each one keeps the folder
+layout the handout specifies — `index.html` (or `store.html`), `css/theme.css`
+and `js/*.js` — so the files can be zipped for submission without renaming or
+re-pathing anything.
+
+### Problem A — Pantai Permai Resort
+
+`problem-a/index.html` + `css/theme.css` + `js/theme.js`
+
+A one-page website for a fictional beach resort on Batu Buruk beach, built with
+Bootstrap 5 from the CDN and the eight numbered parts of the brief:
+
+1. **Page setup** — HTML5 doctype, `lang="en"`, UTF-8, the mobile-first viewport
+   tag; Bootstrap's CSS first, then `css/theme.css`; `bootstrap.bundle.min.js`
+   and `js/theme.js` at the end of `<body>`.
+2. **Navigation** — `navbar navbar-expand-lg` inside a `.container`, a logo
+   drawn as inline SVG beside the name, a toggler wired with
+   `data-bs-toggle="collapse"`, four links, `.active` on the current one and
+   `sticky-top`.
+3. **Hero carousel** — three slides with `data-bs-ride="carousel"`, indicators
+   and prev/next controls; each slide is a gradient painted with
+   `background-size: cover`, a `.display-3` heading, one line of text and a call
+   to action, over a dark text-shadow.
+4. **Grid** — the About section as `col-md-6` + `col-md-6`, stacking on small
+   screens, with an `.img-fluid` picture that has a real `alt`.
+5. **Cards** — three room cards on `row-cols-1 row-cols-md-3 g-4`, each `h-100`,
+   with a picture, a badge, a price and a button.
+6. **Form** — a booking enquiry using `form-label`, `form-control`,
+   `form-select`, `input-group`, `form-check` and `row g-3` / `col-md-6`, with
+   `novalidate` + `needs-validation`, `.invalid-feedback` messages and a success
+   alert.
+7. **Interactivity** — a modal for the day's offer and a four-panel FAQ
+   accordion; `js/theme.js` adds the footer year, closing the mobile menu, a
+   scroll-spy on the nav links, the check-out-after-check-in rule and the form's
+   success message.
+8. **Theme and footer** — `:root` overrides for `--bs-primary`,
+   `--bs-primary-rgb`, `--bs-body-font-family` and the sand/teal/accent tokens,
+   Playfair Display for the headings, the logo, a branded `.btn-brand` class, and
+   a footer with the address, quick links and the © line.
+
+Colours follow the handout's table: sea teal `#0E7490`, brand dark `#0B3C49`,
+sand `#FDF6E7`, accent `#F2B544`, body text `#22333B`.
+
+### Problem B — TechZone Gadget Store (debug and extend)
+
+`problem-b/store.html` + `css/theme.css` + `js/store.js`
+
+**Part 1.** Eighteen faults in the supplied `store.html` and `css/theme.css`
+found, fixed, and listed at the top of `<body>` with the handout's own line
+numbers. In the HTML: the missing viewport tag, `rel="stylesheets"`, the
+truncated `bootstrap.min.cs`, the theme linked before Bootstrap, the script in
+`<head>` pointing at `bootstrap.min.js`, the navbar without `navbar-expand-lg`,
+Bootstrap 4 `data-toggle` / `data-target`, a `.row` outside a `.container`,
+`col-md-13`, an image with no `.img-fluid` or `alt`, the invented
+`btn-primary-btn` and `form-controls` classes. In the CSS: `root` instead of
+`:root`, two missing semicolons, `text-align: centre`, `.card:hovered`, and a
+missing `--bs-primary-rgb`.
+
+**Part 2.** The page extended with `<header>`, `<main>` and `<footer>`; the title
+in a header whose background is a photograph with `background-size: cover` and a
+dark gradient behind white text; `.active` on the current nav link with its own
+colour; the three products as cards on `row-cols-1 row-cols-sm-2 row-cols-lg-3
+g-4` with pictures, prices and buttons; Inter for the body and Sora for the
+headings, with `line-height: 1.6` on paragraphs; and `js/store.js` keeping a
+cart in an array, with a badge in the navbar, a modal that lists every line and
+the total, and a Bootstrap toast for each item added.
 
 ## Viewing the pages
 
@@ -100,7 +182,8 @@ The demonstration pages are reachable from the dark bar at the top of each one.
 
 ## Validation
 
-The nine pages pass the Nu rule set offline (`html-validate`, recommended
+All eleven pages pass the Nu rule set offline (`html-validate`, recommended
 preset plus the WCAG rules) with no errors. The W3C Markup and CSS validation
-screenshots from the live GitHub Pages URLs are filed here once the pages are
-published.
+screenshots from the live GitHub Pages URLs — for the FutureTech site, for
+Problem A (`index.html` and `css/theme.css`) and for Problem B (`store.html` and
+`css/theme.css`) — are filed here once the pages are published.
