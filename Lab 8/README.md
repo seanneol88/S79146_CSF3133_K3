@@ -207,6 +207,23 @@ python3 -m http.server 8000
 Each demonstration page has a dark bar across the top linking to the other four
 and to the exercise site.
 
+## Submission bundles
+
+Each piece is packaged so it runs as soon as the folder is unzipped — the pages,
+the styles and scripts they load, the images, and the Nu screenshot as evidence.
+
+| Archive | Folder inside | Contents |
+| --- | --- | --- |
+| `Lab8_Exer_Submission.zip` | `Lab8_Exer/` | the four FutureTech pages, `css/bootstrap.min.css` + `theme.css`, `js/bootstrap.bundle.min.js` + `site.js`, the 14 icons, six images, and the four `<page> validation.png` screenshots |
+| `Lab8_ExerA_Submission.zip` | `Lab8_ExerA/` | `index.html`, `css/theme.css`, `js/theme.js`, the four resort photographs, and `validation.png` |
+| `Lab8_ExerB_Submission.zip` | `Lab8_ExerB/` | `store.html`, `css/theme.css`, `js/store.js`, the four product photographs, and `validation.png` |
+
+The exercise bundle carries its own Bootstrap, so it renders offline; the two
+problem bundles follow their handout and load Bootstrap 5 and the Google Fonts
+from the CDN, so they need a connection for the styling but work as plain files
+otherwise. Each archive was unzipped and re-checked: every relative reference
+resolves and all pages still pass `html-validate` with no errors.
+
 ## Validation
 
 ### Lab Exercise 8 — filed screenshots

@@ -297,6 +297,9 @@ S79146_CSF3133_K3/
 ├── Lab 8/
 │   ├── first-bootstrap.html
 │   ├── forms.html
+│   ├── Lab8_Exer_Submission.zip
+│   ├── Lab8_ExerA_Submission.zip
+│   ├── Lab8_ExerB_Submission.zip
 │   ├── README.md
 │   ├── responsive-image.html
 │   ├── themed-page.html
@@ -694,6 +697,10 @@ Opening `index.html` directly in a browser also works.
   `Lab 7/Lab7_ExerA_Submission.zip` and `Lab 7/Lab7_ExerB_Submission.zip` each
   hold a folder with the three named files and the images the page loads, so an
   unzipped copy runs on its own.
+- Lab 8 is packaged for submission the same way: `Lab 8/Lab8_Exer_Submission.zip`
+  holds the self-contained FutureTech site, and `Lab8_ExerA_Submission.zip` /
+  `Lab8_ExerB_Submission.zip` hold the two additional problems with their Nu
+  result alongside the page.
 - The Lab 2 pages were copied back from the
   [University-Source-Code](https://github.com/seanneol88/University-Source-Code/tree/main/Lab%202%20Web%20Design)
   portfolio on 4 November 2026, so both repositories now carry the same files.
