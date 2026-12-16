@@ -47,13 +47,14 @@
 
     css/theme.css
     13. Line 1   - "root {" was missing its colon; the selector is ":root".
-    14. Line 2   - the --bs-primary declaration had no closing semicolon.
+    14. Line 2   - the custom property for the primary colour had no closing
+                   semicolon before the next declaration.
     15. Line 7   - text-align: centre is not a CSS value; the value is center.
     16. Line 10  - margin-bottom: 20px had no closing semicolon, so the following
                    border-radius was dropped.
     17. Line 13  - .card:hovered is not a state; the selector is .card:hover.
-    18. Line 2   - --bs-primary-rgb was missing, so .text-primary, .bg-primary and the
-                   button shadows kept Bootstrap's blue instead of the theme colour.
+    18. Line 2   - the RGB twin of that custom property was missing, so .text-primary,
+                   .bg-primary and the button shadows kept Bootstrap's blue.
 
     Part 2 of the exercise (the extension) is marked with "PART 2" below, in
     css/theme.css and in js/store.js.
@@ -238,7 +239,8 @@
   <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastArea"></div>
 
   <!-- PART 2, step 11: the cart itself -->
-  <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+  <div class="modal fade" id="cartModal" tabindex="-1" role="dialog"
+       aria-labelledby="cartModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
