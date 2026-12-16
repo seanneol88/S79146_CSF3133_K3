@@ -221,11 +221,18 @@ results are stored beside them, named `<page> validation.png`:
 | `services validation.png` | `exercise-8/services.html` | No errors or warnings to show |
 | `contact validation.png` | `exercise-8/contact.html` | No errors or warnings to show |
 
+### Problem A — filed screenshot
+
+`problem-a/index validation.png` is the same checker's verdict on
+`problem-a/index.html`, also "No errors or warnings to show". It is the page
+that loads Bootstrap 5 and the Google Fonts from their CDNs, so the screenshot
+also confirms the CDN `<link>` elements sit where they should: Bootstrap first,
+then the fonts, then `css/theme.css`.
+
 ### Everything else in this folder
 
-The five chapter demonstrations and the two additional problems were checked
-against their live GitHub Pages URLs with the same checker; every page returns
-`"messages": []`. The style sheets were checked at the W3C CSS validator, CSS
+The five chapter demonstrations and Problem B were checked against their live
+GitHub Pages URLs with the same checker; every page returns `"messages": []`. The style sheets were checked at the W3C CSS validator, CSS
 level 3:
 
 | Style sheet | Result |

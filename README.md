@@ -351,6 +351,7 @@ S79146_CSF3133_K3/
 │   ├── js/
 │   │   └── bootstrap.bundle.min.js
 │   ├── problem-a/
+│   │   ├── index validation.png
 │   │   ├── index.html
 │   │   ├── assets/
 │   │   │   └── images/
@@ -456,10 +457,11 @@ for the markup (both "No errors or warnings to show"), and
 
 Lab 8's four exercise pages are filed with Nu screenshots:
 `index validation.png`, `about validation.png`, `services validation.png` and
-`contact validation.png`, all reading "Document checking completed. No errors
-or warnings to show." The remaining seven pages — the five chapter
-demonstrations and the two additional problems — were checked against the live
-GitHub Pages URLs, and the three style sheets (`exercise-8/css/theme.css`,
+`contact validation.png`, and Problem A is filed as
+`problem-a/index validation.png` — all five reading "Document checking
+completed. No errors or warnings to show." The remaining six pages — the five
+chapter demonstrations and Problem B — were checked against the live GitHub
+Pages URLs, and the three style sheets (`exercise-8/css/theme.css`,
 `problem-a/css/theme.css`, `problem-b/css/theme.css`) at the W3C CSS validator:
 every HTML page returned `"messages": []` and each sheet "No Error Found" at
 CSS level 3. The Problem B page was checked again after two fixes — a
@@ -504,6 +506,7 @@ CSS level 3. The Problem B page was checked again after two fixes — a
 | [`Lab 8/exercise-8/about validation.png`](Lab%208/exercise-8/about%20validation.png) | Lab 8 — Exercise 8, About |
 | [`Lab 8/exercise-8/services validation.png`](Lab%208/exercise-8/services%20validation.png) | Lab 8 — Exercise 8, Services |
 | [`Lab 8/exercise-8/contact validation.png`](Lab%208/exercise-8/contact%20validation.png) | Lab 8 — Exercise 8, Contact |
+| [`Lab 8/problem-a/index validation.png`](Lab%208/problem-a/index%20validation.png) | Lab 8 — Problem A (Pantai Permai Resort) |
 
 ---
 
