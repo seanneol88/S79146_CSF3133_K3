@@ -229,10 +229,18 @@ that loads Bootstrap 5 and the Google Fonts from their CDNs, so the screenshot
 also confirms the CDN `<link>` elements sit where they should: Bootstrap first,
 then the fonts, then `css/theme.css`.
 
+### Problem B — filed screenshot
+
+`problem-b/store validation.png` is the Nu result for `problem-b/store.html`,
+again "No errors or warnings to show". Since the exercise begins by breaking the
+page on purpose, the top of the pasted source doubles as evidence of the fixes:
+Bootstrap's stylesheet now loads before `css/theme.css` and the CDN file name is
+no longer truncated.
+
 ### Everything else in this folder
 
-The five chapter demonstrations and Problem B were checked against their live
-GitHub Pages URLs with the same checker; every page returns `"messages": []`. The style sheets were checked at the W3C CSS validator, CSS
+The five chapter demonstrations were checked against their live GitHub Pages
+URLs with the same checker; every page returns `"messages": []`. The style sheets were checked at the W3C CSS validator, CSS
 level 3:
 
 | Style sheet | Result |
