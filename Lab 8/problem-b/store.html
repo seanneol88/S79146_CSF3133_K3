@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechZone Gadget Store</title>
+  <meta name="description" content="TechZone Gadget Store: mice, hubs and stands for students, at student prices.">
+
+  <!-- FIXED: Bootstrap's stylesheet now comes first, so css/theme.css can
+       override it (was: theme first, and a truncated CDN file name). -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Sora:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+  <!--
+    ADDITIONAL LAB EXERCISE 8 - PROBLEM B
+    Errors found in the supplied store.html and css/theme.css, then corrected.
+    Line numbers refer to the two files exactly as they were supplied.
+
+    store.html
+     1. Line 5   - the page had no viewport meta tag, so it never scaled on a phone.
+     2. Line 6   - rel="stylesheets" is not a link relation; it must be "stylesheet".
+     3. Line 7-8 - Bootstrap's CSS was loaded after theme.css, so the theme could never
+                   override it. Bootstrap now loads first.
+     4. Line 8   - the CDN file name was truncated: bootstrap.min.cs -> bootstrap.min.css.
+     5. Line 9   - the script sat in <head> and pointed at bootstrap.min.js. It is now
+                   bootstrap.bundle.min.js at the end of <body>: the bundle carries
+                   Popper, and the markup has to exist before the script runs.
+     6. Line 12  - the navbar had no navbar-expand-lg, so the menu never became a
+                   horizontal bar and the toggler had nothing to expand.
+     7. Line 14-15 - Bootstrap 4 attributes data-toggle / data-target were used on a
+                   Bootstrap 5 build; they are data-bs-toggle / data-bs-target.
+                   aria-controls, aria-expanded and aria-label were added as well.
+     8. Line 26  - the .row sat outside a .container, so it ran full bleed and produced
+                   a horizontal scrollbar. It is inside the header's .container now.
+     9. Line 27  - col-md-13 is impossible: the grid has twelve columns. It is col-md-12
+                   (in fact the header no longer needs a column at all).
+    10. Line 30  - the hero image had neither class="img-fluid" nor an alt attribute.
+    11. Lines 41, 50, 59 - btn-primary-btn is not a Bootstrap class, so the buttons were
+                   unstyled. They are btn btn-primary.
+    12. Line 68  - form-controls is not a Bootstrap class; the field was unstyled because
+                   the class is form-control.
+
+    css/theme.css
+    13. Line 1   - "root {" was missing its colon; the selector is ":root".
+    14. Line 2   - the --bs-primary declaration had no closing semicolon.
+    15. Line 7   - text-align: centre is not a CSS value; the value is center.
+    16. Line 10  - margin-bottom: 20px had no closing semicolon, so the following
+                   border-radius was dropped.
+    17. Line 13  - .card:hovered is not a state; the selector is .card:hover.
+    18. Line 2   - --bs-primary-rgb was missing, so .text-primary, .bg-primary and the
+                   button shadows kept Bootstrap's blue instead of the theme colour.
+
+    Part 2 of the exercise (the extension) is marked with "PART 2" below, in
+    css/theme.css and in js/store.js.
+  -->
+
+  <a class="visually-hidden-focusable" href="#products">Skip to the products</a>
+
+  <!-- ===================== Navigation bar ===================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-tz sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="#home">TechZone</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#menu" aria-controls="menu"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- PART 2, step 11: the cart counter lives in the navbar -->
+        <button class="btn btn-cart ms-lg-3 mt-2 mt-lg-0" type="button"
+                data-bs-toggle="modal" data-bs-target="#cartModal">
+          Cart
+          <span class="badge text-bg-light ms-1" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== Header with the cover background (PART 2, step 7) ===================== -->
+  <header class="store-header" id="home">
+    <div class="container">
+      <h1 class="display-4 mb-3">Welcome to TechZone</h1>
+      <p class="lead mb-4">Gadgets for students, at student prices.</p>
+      <a class="btn btn-primary btn-lg px-4" href="#products">Shop the range</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== Products ===================== -->
+    <section class="container py-5" id="products">
+      <h2 class="h1 section-title">Our Products</h2>
+      <p class="section-note">
+        Three things we use every day ourselves. Free delivery to any hostel on
+        campus, and a two-week return window if a size or a plug does not fit.
+      </p>
+
+      <!-- PART 2, step 9: row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 -->
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        <div class="col">
+          <div class="card h-100">
+            <img src="assets/images/product-mouse.jpg" class="card-img-top"
+                 alt="A grey wireless mouse with an orange scroll wheel" width="700" height="500">
+            <div class="card-body d-flex flex-column">
+              <h3 class="h5 card-title">Wireless Mouse</h3>
+              <p class="card-text text-secondary">
+                2.4&nbsp;GHz receiver, silent buttons and one AA battery that lasts a
+                semester.
+              </p>
+              <p class="price mt-auto">RM 39.00</p>
+              <button class="btn btn-primary w-100 add-to-cart" type="button"
+                      data-name="Wireless Mouse" data-price="39.00">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100">
+            <img src="assets/images/product-hub.jpg" class="card-img-top"
+                 alt="A flat aluminium USB-C hub with three orange ports" width="700" height="500">
+            <div class="card-body d-flex flex-column">
+              <h3 class="h5 card-title">USB-C Hub</h3>
+              <p class="card-text text-secondary">
+                HDMI, two USB-A ports and 100&nbsp;W pass-through charging in one
+                pocket-sized body.
+              </p>
+              <p class="price mt-auto">RM 89.00</p>
+              <button class="btn btn-primary w-100 add-to-cart" type="button"
+                      data-name="USB-C Hub" data-price="89.00">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100">
+            <img src="assets/images/product-stand.jpg" class="card-img-top"
+                 alt="An angled aluminium laptop stand with an orange grip strip" width="700" height="500">
+            <div class="card-body d-flex flex-column">
+              <h3 class="h5 card-title">Laptop Stand</h3>
+              <p class="card-text text-secondary">
+                Folds to 2&nbsp;cm, lifts the screen to eye level and stops the fan
+                running all lecture.
+              </p>
+              <p class="price mt-auto">RM 59.00</p>
+              <button class="btn btn-primary w-100 add-to-cart" type="button"
+                      data-name="Laptop Stand" data-price="59.00">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Contact ===================== -->
+    <section class="container pb-5" id="contact">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-5">
+          <h2 class="h1 section-title">Contact Us</h2>
+          <p class="section-note">
+            Ask about stock, bulk orders for a club or a repair &mdash; we answer
+            within a day.
+          </p>
+          <ul class="list-unstyled text-secondary">
+            <li class="mb-2"><strong>Counter:</strong> Lot 6, Kolej Kediaman Mall</li>
+            <li class="mb-2"><strong>Phone:</strong> <a href="tel:+6096667788">+60&nbsp;9&#8209;666&nbsp;7788</a></li>
+            <li class="mb-2"><strong>E-mail:</strong> <a href="mailto:hello@techzone.example">hello@techzone.example</a></li>
+            <li class="mb-0"><strong>Hours:</strong> Mon&ndash;Sat, 10am&ndash;7pm</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="contact-panel">
+            <form id="contactForm" class="row g-3 needs-validation" novalidate>
+              <div class="col-md-6">
+                <label class="form-label" for="name">Name</label>
+                <input class="form-control" type="text" id="name" name="name" required minlength="2">
+                <div class="invalid-feedback">Please tell us your name.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" type="email" id="email" name="email" required>
+                <div class="invalid-feedback">Please enter a valid e-mail address.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="message">Message</label>
+                <textarea class="form-control" id="message" name="message" rows="3"
+                          required minlength="10"></textarea>
+                <div class="invalid-feedback">A sentence or two is enough.</div>
+              </div>
+
+              <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                <button type="submit" class="btn btn-primary px-4">Send</button>
+                <span class="small text-secondary">We reply within one business day.</span>
+              </div>
+
+              <div class="col-12">
+                <div class="alert alert-success d-none mb-0" id="formSuccess" role="alert" tabindex="-1">
+                  <strong>Message sent.</strong> We will reply to your e-mail shortly.
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer>
+    <p class="mb-1">&copy; <span id="year">2026</span> TechZone Gadget Store</p>
+    <p class="mb-0 small">
+      <a href="#products">Products</a> &middot;
+      <a href="#contact">Contact</a> &middot;
+      <a href="#home">Back to top</a>
+    </p>
+  </footer>
+
+  <!-- PART 2, step 11: toasts are appended here as items go into the cart -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastArea"></div>
+
+  <!-- PART 2, step 11: the cart itself -->
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h4" id="cartModalLabel">Your cart</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="cartItems">
+            <p class="cart-empty mb-0">Your cart is empty.</p>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+            <span class="cart-total">Total</span>
+            <span class="cart-total" id="cartTotal">RM 0.00</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" id="clearCart">Clear cart</button>
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Keep shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- The bundle (Popper included) and the page script, both at the end of body -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>

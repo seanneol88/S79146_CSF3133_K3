@@ -1,0 +1,281 @@
+/* ==========================================================================
+   ADDITIONAL LAB EXERCISE 8 - PROBLEM B
+   TechZone Gadget Store - css/theme.css
+
+   Part 1 of the exercise: the supplied stylesheet contained six faults, all
+   corrected below and marked "FIXED". Part 2: the additions at the bottom of
+   the file (fonts, active link, cover header, cards, toast and modal).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   THEME VARIABLES
+   FIXED (css/theme.css, Line 1): the selector was "root" and needed the colon
+   FIXED (css/theme.css, Line 2): the declaration after #FF5722 had no semicolon
+   --bs-primary-rgb was added because Bootstrap 5.3 builds .bg-primary,
+   .text-primary and the .btn-primary shadow from the RGB triplet.
+   -------------------------------------------------------------------------- */
+:root {
+  --bs-primary: #ff5722;
+  --bs-primary-rgb: 255, 87, 34;
+  --bs-body-font-family: "Inter", Arial, Helvetica, sans-serif;
+  --bs-body-color: #212529;
+  --bs-body-bg: #ffffff;
+  --bs-link-color: #e64a19;
+  --bs-link-color-rgb: 230, 74, 25;
+  --bs-link-hover-color: #bf360c;
+  --bs-link-hover-color-rgb: 191, 54, 12;
+
+  /* TechZone's own tokens */
+  --tz-ink: #0f1720;
+  --tz-ink-soft: #1c2733;
+  --tz-line: #e4e8ee;
+  --tz-muted: #5c6b7a;
+  --tz-accent: #ff5722;
+}
+
+/* --------------------------------------------------------------------------
+   BUTTONS
+   Bootstrap 5 compiles .btn-primary from Sass, so the CSS variable alone does
+   not recolour it; its own button variables have to be set.
+   -------------------------------------------------------------------------- */
+.btn-primary {
+  --bs-btn-bg: #ff5722;
+  --bs-btn-border-color: #ff5722;
+  --bs-btn-hover-bg: #e64a19;
+  --bs-btn-hover-border-color: #e64a19;
+  --bs-btn-active-bg: #bf360c;
+  --bs-btn-active-border-color: #bf360c;
+  --bs-btn-focus-shadow-rgb: 255, 87, 34;
+  font-weight: 600;
+}
+
+/* The cart button in the navigation bar */
+.btn-cart {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: transparent;
+  font-weight: 600;
+}
+
+.btn-cart:hover,
+.btn-cart:focus {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   NAVIGATION BAR
+   FIXED (css/theme.css, Line 7): "centre" is not a CSS value, "center" is
+   -------------------------------------------------------------------------- */
+.navbar-brand {
+  font-size: 1.4rem;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.navbar-tz {
+  background-color: var(--tz-ink);
+}
+
+.navbar-tz .nav-link {
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+}
+
+.navbar-tz .nav-link:hover,
+.navbar-tz .nav-link:focus {
+  color: #ffffff;
+}
+
+/* Part 2, step 8: the current link gets its own colour */
+.navbar-tz .nav-link.active {
+  color: var(--tz-accent);
+  box-shadow: inset 0 -2px 0 var(--tz-accent);
+}
+
+/* --------------------------------------------------------------------------
+   HEADER WITH THE COVER BACKGROUND
+   Part 2, step 7: white text over a photograph that is made to cover the band
+   at every width, with a dark gradient so the text stays readable.
+   -------------------------------------------------------------------------- */
+.store-header {
+  padding: 6rem 0;
+  color: #ffffff;
+  background-image: linear-gradient(90deg, rgba(15, 23, 32, 0.92) 0%,
+                                    rgba(28, 39, 51, 0.72) 55%,
+                                    rgba(255, 87, 34, 0.35) 100%),
+                    url("../assets/images/store-hero.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.store-header h1 {
+  font-family: "Sora", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  text-shadow: 0 2px 12px rgba(15, 23, 32, 0.6);
+}
+
+.store-header p {
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 34rem;
+}
+
+/* --------------------------------------------------------------------------
+   CARDS
+   FIXED (css/theme.css, Line 10): the margin-bottom value had no semicolon
+   FIXED (css/theme.css, Line 13): ".card:hovered" was not a state selector
+   -------------------------------------------------------------------------- */
+.card {
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: 1px solid var(--tz-line);
+  overflow: hidden;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+.card-img-top {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: #f4f6f9;
+}
+
+.card .price {
+  font-family: "Sora", Arial, Helvetica, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--tz-ink);
+  margin-bottom: 1rem;
+}
+
+.card .card-title {
+  font-family: "Sora", Arial, Helvetica, sans-serif;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   TYPOGRAPHY
+   Part 2, step 10: a second Google Font (Sora) for the headings, and generous
+   line height in the paragraphs.
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: "Sora", Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  color: var(--tz-ink);
+}
+
+body {
+  font-family: var(--bs-body-font-family);
+}
+
+p {
+  line-height: 1.6;
+}
+
+.section-title {
+  margin-bottom: 0.5rem;
+}
+
+.section-note {
+  color: var(--tz-muted);
+  max-width: 44rem;
+  margin-bottom: 2rem;
+}
+
+/* --------------------------------------------------------------------------
+   CONTACT FORM
+   -------------------------------------------------------------------------- */
+.form-label {
+  font-weight: 600;
+  color: var(--tz-ink);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: rgba(255, 87, 34, 0.55);
+  box-shadow: 0 0 0 0.2rem rgba(255, 87, 34, 0.18);
+}
+
+.contact-panel {
+  border: 1px solid var(--tz-line);
+  border-radius: 12px;
+  padding: 2rem;
+  background-color: #fbfcfd;
+}
+
+/* --------------------------------------------------------------------------
+   TOAST AND CART MODAL
+   -------------------------------------------------------------------------- */
+.toast {
+  background-color: var(--tz-ink);
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--tz-line);
+}
+
+.cart-total {
+  font-family: "Sora", Arial, Helvetica, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.cart-empty {
+  color: var(--tz-muted);
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER
+   (the supplied footer rule, kept, plus the small print line)
+   -------------------------------------------------------------------------- */
+footer {
+  background-color: var(--tz-ink);
+  color: #ffffff;
+  text-align: center;
+  padding: 20px;
+  margin-top: 3rem;
+}
+
+footer a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+}
+
+footer a:hover,
+footer a:focus {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   SMALL SCREENS
+   The cover band is shorter and the padding tighter on a phone.
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .store-header {
+    padding: 4rem 0;
+  }
+
+  .store-header h1 {
+    font-size: 2.25rem;
+  }
+
+  .contact-panel {
+    padding: 1.25rem;
+  }
+}

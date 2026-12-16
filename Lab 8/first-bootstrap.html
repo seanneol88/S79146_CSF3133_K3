@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Section 8.3 &mdash; First Bootstrap page | Lab Module 8</title>
+  <meta name="description" content="Lab Module 8 demonstration page for section 8.3: First Bootstrap page.">
+
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+  <!-- Demonstration navigation, styled by css/demo.css -->
+  <div class="demo-bar py-2">
+    <div class="container d-flex flex-wrap align-items-center gap-3">
+      <span class="small text-uppercase fw-bold text-white-50">Lab Module 8</span>
+      <a class="current" href="first-bootstrap.html">8.3 First Bootstrap page</a>
+      <a class="" href="responsive-image.html">8.4 Responsive images</a>
+      <a class="" href="typography.html">8.5 Typography</a>
+      <a class="" href="forms.html">8.6 Forms</a>
+      <a class="" href="themed-page.html">8.7 Using a theme</a>
+      <a class="fw-bold text-white" href="index.html">FutureTech site &rarr;</a>
+    </div>
+  </div>
+
+  <main>
+    <header class="bg-white border-bottom py-4">
+      <div class="container">
+        <p class="text-uppercase text-secondary small fw-bold mb-1">Lab Module 8 &middot; Bootstrap</p>
+        <h1 class="display-6 fw-bold mb-2">Section 8.3: First Bootstrap page</h1>
+        <p class="lead text-secondary mb-0">A complete page assembled from the handout's step-by-step listing: navbar, hero, sections, form and footer.</p>
+      </div>
+    </header>
+
+
+    <div class="container py-4">
+      <div class="alert alert-primary" role="note">
+        <strong>Note on versions.</strong> The handout builds this page with
+        Bootstrap 4.5.2, jQuery 3.5.1 and Popper 1.16.0 from CDNs. This copy uses
+        Bootstrap 5.3.3 from <code>css/bootstrap.min.css</code> and
+        <code>js/bootstrap.bundle.min.js</code> (which already includes Popper) so the
+        page also loads offline. The only differences in markup are
+        <code>data-toggle</code> &rarr; <code>data-bs-toggle</code> and the
+        <code>jumbotron</code> component, which Bootstrap 5 replaces with a padded
+        <code>.bg-light</code> section.
+      </div>
+    </div>
+
+    <!-- 1-3.  DOCTYPE, lang, charset and the viewport meta tag are all in <head>. -->
+
+    <!-- 4.  Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="#top">My Website</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false"
+                aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#top">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 5.  "Jumbotron": a padded, centred hero band -->
+    <header class="bg-light py-5 text-center" id="top">
+      <div class="container py-4">
+        <h1 class="display-5 fw-bold">Welcome to My Website</h1>
+        <p class="lead text-secondary mb-4">Professional IT consulting services</p>
+        <a class="btn btn-primary btn-lg" href="#contact">Get in touch</a>
+      </div>
+    </header>
+
+    <div class="container py-5">
+      <!-- 6.  About -->
+      <section id="about" class="mb-5">
+        <h2 class="h3 fw-bold mb-3">About</h2>
+        <p class="text-secondary mb-0">
+          We help small and mid-sized organisations choose, run and protect their
+          technology. Founded in Kuala Terengganu in 2016, the team has delivered
+          more than forty projects across the east coast.
+        </p>
+      </section>
+
+      <!-- 7.  Services -->
+      <section id="services" class="mb-5">
+        <h2 class="h3 fw-bold mb-3">Services</h2>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">IT Strategy and Planning</li>
+          <li class="list-group-item">Cloud Computing</li>
+          <li class="list-group-item">Cybersecurity Consulting</li>
+          <li class="list-group-item">Software Development</li>
+        </ul>
+      </section>
+
+      <!-- 8.  Contact form -->
+      <section id="contact" class="mb-5">
+        <h2 class="h3 fw-bold mb-3">Contact</h2>
+        <form class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="demo-name">Name</label>
+            <input class="form-control" type="text" id="demo-name" name="name" placeholder="Your name">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="demo-email">E-mail</label>
+            <input class="form-control" type="email" id="demo-email" name="email" placeholder="you@example.com">
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="demo-message">Message</label>
+            <textarea class="form-control" id="demo-message" name="message" rows="3"></textarea>
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary" type="submit">Send message</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- 9.  Footer -->
+    <footer class="text-center mt-5 bg-dark text-white py-3">
+      <p class="mb-0 small">&copy; 2024 FutureTech Solutions. All rights reserved.</p>
+    </footer>
+
+    <div class="container py-4">
+      <h2 class="h5 fw-bold">The five pieces the handout asks for</h2>
+      <ol class="text-secondary small mb-0">
+        <li><code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html lang="en"&gt;</code> and
+          <code>&lt;meta charset="utf-8"&gt;</code>.</li>
+        <li><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>
+          so the layout follows the screen.</li>
+        <li>The Bootstrap stylesheet, then the script bundle at the end of the body.</li>
+        <li>A page skeleton: navbar, hero, sections, form, footer.</li>
+        <li>Bootstrap classes &mdash; <code>.container</code>, <code>.row</code>,
+          <code>.col-md-6</code> &mdash; doing the layout instead of custom CSS.</li>
+      </ol>
+    </div>
+
+  </main>
+
+  <footer class="border-top py-4 mt-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="small text-secondary mb-0">CSF3133 &middot; Lab Module 8 &middot; Section 8.3</p>
+      <p class="small mb-0"><a href="index.html">FutureTech Solutions site</a></p>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

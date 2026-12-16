@@ -1,0 +1,524 @@
+/* ==========================================================================
+   ADDITIONAL LAB EXERCISE 8 - PROBLEM A
+   Pantai Permai Resort - one-page website
+   css/theme.css
+
+   This is the theme layer. It is linked AFTER the Bootstrap 5 stylesheet from
+   the CDN, so everything here wins over Bootstrap's defaults without editing
+   the framework itself.
+
+   Contents
+     1. Brand palette and Bootstrap variable overrides
+     2. Typography and headings font
+     3. Buttons of our own (btn-brand, btn-sand)
+     4. Navigation bar
+     5. Hero carousel
+     6. Sections, cards and the room grid
+     7. Booking form, modal and accordion touches
+     8. Footer
+     9. Small-screen adjustments
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Brand palette
+   The four --brand-* values come from the handout's colour table. The second
+   half of the block overrides the Bootstrap custom properties, which recolours
+   .text-primary, .bg-primary, .border-primary and friends in one go.
+   -------------------------------------------------------------------------- */
+:root {
+  /* our own tokens */
+  --brand: #0e7490;          /* sea teal   */
+  --brand-dark: #0b3c49;     /* navbar, footer */
+  --brand-sand: #fdf6e7;     /* page background */
+  --brand-accent: #f2b544;   /* buttons, underline */
+
+  /* Bootstrap's variables */
+  --bs-primary: #0e7490;
+  --bs-primary-rgb: 14, 116, 144;
+  --bs-body-color: #22333b;
+  --bs-body-bg: #fdf6e7;
+  --bs-body-font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --bs-heading-font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  --bs-link-color: #0b3c49;
+  --bs-link-color-rgb: 11, 60, 73;
+  --bs-link-hover-color: #0e7490;
+  --bs-link-hover-color-rgb: 14, 116, 144;
+  --bs-border-color: #e3d9c4;
+  --bs-emphasis-color: #0b3c49;
+}
+
+/* Bootstrap 5.3 compiles .btn-primary from Sass, so recolouring the component
+   means setting its own button variables rather than using --bs-primary. */
+.btn-primary {
+  --bs-btn-bg: #0e7490;
+  --bs-btn-border-color: #0e7490;
+  --bs-btn-hover-bg: #0b5d75;
+  --bs-btn-hover-border-color: #0b5d75;
+  --bs-btn-active-bg: #0a4f63;
+  --bs-btn-active-border-color: #0a4f63;
+  --bs-btn-focus-shadow-rgb: 14, 116, 144;
+}
+
+body {
+  background-color: var(--brand-sand);
+  color: var(--bs-body-color);
+  font-family: var(--bs-body-font-family);
+}
+
+/* --------------------------------------------------------------------------
+   2. Typography
+   Playfair Display is the Google Font linked for the headings (see <head>);
+   the body keeps a neutral sans-serif so the page stays readable.
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+  font-family: var(--bs-heading-font-family);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--brand-dark);
+}
+
+.lead {
+  font-size: 1.15rem;
+}
+
+/* A short rule under section headings, drawn with the accent colour */
+.section-kicker {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid var(--brand-accent);
+  font-family: var(--bs-body-font-family);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.section {
+  padding: 4.5rem 0;
+}
+
+.section-sand {
+  background-color: var(--brand-sand);
+}
+
+.section-white {
+  background-color: #ffffff;
+}
+
+.muted-copy {
+  color: #5b6b70;
+}
+
+/* --------------------------------------------------------------------------
+   3. Our own button styles
+   .btn-brand is the primary call to action (sea teal), .btn-sand the quiet
+   alternative on dark backgrounds. Both build on Bootstrap's .btn.
+   -------------------------------------------------------------------------- */
+.btn-brand {
+  --bs-btn-color: #0b1f24;
+  --bs-btn-bg: var(--brand-accent);
+  --bs-btn-border-color: var(--brand-accent);
+  --bs-btn-hover-color: #0b1f24;
+  --bs-btn-hover-bg: #e0a12e;
+  --bs-btn-hover-border-color: #e0a12e;
+  --bs-btn-active-color: #0b1f24;
+  --bs-btn-active-bg: #c88e26;
+  --bs-btn-active-border-color: #c88e26;
+  --bs-btn-focus-shadow-rgb: 242, 181, 68;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.btn-sand {
+  --bs-btn-color: var(--brand-dark);
+  --bs-btn-bg: #fdf6e7;
+  --bs-btn-border-color: #fdf6e7;
+  --bs-btn-hover-color: var(--brand-dark);
+  --bs-btn-hover-bg: #f1e5cc;
+  --bs-btn-hover-border-color: #f1e5cc;
+  --bs-btn-active-bg: #e6d8bc;
+  --bs-btn-active-border-color: #e6d8bc;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   4. Navigation bar
+   sticky-top is on the element in the markup; the colours and the active
+   underline are ours.
+   -------------------------------------------------------------------------- */
+.navbar-resort {
+  background-color: var(--brand-dark);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.navbar-resort .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--bs-heading-font-family);
+  font-size: 1.35rem;
+  color: #ffffff;
+}
+
+.navbar-resort .navbar-brand:hover,
+.navbar-resort .navbar-brand:focus {
+  color: #ffffff;
+}
+
+.navbar-resort .brand-mark {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+}
+
+.navbar-resort .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.navbar-resort .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(242, 181, 68, 0.35);
+}
+
+.navbar-resort .nav-link {
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 600;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.navbar-resort .nav-link:hover,
+.navbar-resort .nav-link:focus {
+  color: #ffffff;
+}
+
+/* The current link: accent colour plus an underline */
+.navbar-resort .nav-link.active {
+  color: var(--brand-accent);
+  box-shadow: inset 0 -3px 0 var(--brand-accent);
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero carousel
+   Each slide is a CSS gradient used as a picture: background-size: cover keeps
+   it filling the slide at every width (the handout allows this in place of a
+   photograph). The copy sits on top with a dark text-shadow.
+   -------------------------------------------------------------------------- */
+.hero-slide {
+  min-height: 76vh;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-slide-one {
+  background-image: linear-gradient(115deg, rgba(14, 116, 144, 0.92) 0%,
+                                    rgba(11, 60, 73, 0.82) 55%,
+                                    rgba(242, 181, 68, 0.55) 100%);
+}
+
+.hero-slide-two {
+  background-image: linear-gradient(160deg, rgba(11, 60, 73, 0.90) 0%,
+                                    rgba(14, 116, 144, 0.72) 60%,
+                                    rgba(188, 226, 233, 0.55) 100%);
+}
+
+.hero-slide-three {
+  background-image: linear-gradient(15deg, rgba(34, 51, 59, 0.90) 0%,
+                                    rgba(11, 60, 73, 0.75) 45%,
+                                    rgba(242, 181, 68, 0.70) 100%);
+}
+
+.hero-copy {
+  max-width: 44rem;
+  color: #ffffff;
+}
+
+.hero-copy .hero-kicker {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+
+.hero-copy h1,
+.hero-copy h2 {
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(11, 60, 73, 0.55);
+}
+
+.hero-copy p {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 10px rgba(11, 60, 73, 0.60);
+  max-width: 34rem;
+}
+
+.hero-copy .btn {
+  margin-top: 0.5rem;
+}
+
+/* The carousel controls sit on a translucent disc so they stay visible on
+   every gradient */
+.carousel-control-prev,
+.carousel-control-next {
+  width: 8%;
+  opacity: 0.9;
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 34px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: #ffffff;
+  opacity: 0.55;
+}
+
+.carousel-indicators .active {
+  opacity: 1;
+  background-color: var(--brand-accent);
+}
+
+/* --------------------------------------------------------------------------
+   6. About, rooms and the rest of the page
+   -------------------------------------------------------------------------- */
+.about-photo {
+  border-radius: 1rem;
+  box-shadow: 0 1.25rem 2.5rem rgba(11, 60, 73, 0.18);
+}
+
+.stat-number {
+  font-family: var(--bs-heading-font-family);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--brand);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7a7f;
+}
+
+/* Room cards: one per row on a phone, three on md and up (row-cols-*), all the
+   same height thanks to h-100. */
+.room-card {
+  border: 1px solid rgba(11, 60, 73, 0.10);
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: #ffffff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.room-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 1rem 2rem rgba(11, 60, 73, 0.16);
+}
+
+.room-card .card-img-top {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.room-card .card-body {
+  padding: 1.5rem;
+}
+
+.badge-brand {
+  background-color: rgba(14, 116, 144, 0.12);
+  color: #0b5d75;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.badge-accent {
+  background-color: rgba(242, 181, 68, 0.28);
+  color: #7a5410;
+  font-weight: 700;
+}
+
+.room-price {
+  font-family: var(--bs-heading-font-family);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  margin-bottom: 0.75rem;
+}
+
+.room-price small {
+  font-family: var(--bs-body-font-family);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #6b7a7f;
+}
+
+/* Feature list with the accent colour for the tick */
+.feature-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.feature-list li {
+  position: relative;
+  padding-left: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.feature-list li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* The offer band above the footer */
+.offer-band {
+  background: linear-gradient(100deg, var(--brand-dark) 0%, var(--brand) 100%);
+  color: #ffffff;
+  border-radius: 1.25rem;
+  padding: 2.5rem;
+}
+
+.offer-band h2 {
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   7. Booking form, modal and accordion
+   -------------------------------------------------------------------------- */
+.booking-panel {
+  background-color: #ffffff;
+  border: 1px solid rgba(11, 60, 73, 0.10);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  box-shadow: 0 1.5rem 3rem rgba(11, 60, 73, 0.10);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--brand-dark);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: rgba(14, 116, 144, 0.55);
+  box-shadow: 0 0 0 0.2rem rgba(14, 116, 144, 0.16);
+}
+
+.input-group-text {
+  background-color: rgba(14, 116, 144, 0.10);
+  border-color: #ced4da;
+  color: var(--brand-dark);
+  font-weight: 600;
+}
+
+.modal-header {
+  background-color: var(--brand-dark);
+  color: #ffffff;
+}
+
+.modal-header .btn-close {
+  filter: invert(1) grayscale(1);
+}
+
+.modal-title {
+  color: #ffffff;
+}
+
+.accordion-button {
+  font-weight: 600;
+  color: var(--brand-dark);
+}
+
+.accordion-button:not(.collapsed) {
+  color: var(--brand-dark);
+  background-color: rgba(14, 116, 144, 0.08);
+  box-shadow: inset 0 -1px 0 rgba(11, 60, 73, 0.15);
+}
+
+.accordion-button:focus {
+  border-color: rgba(14, 116, 144, 0.4);
+  box-shadow: 0 0 0 0.2rem rgba(14, 116, 144, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   8. Footer
+   -------------------------------------------------------------------------- */
+.footer-resort {
+  background-color: var(--brand-dark);
+  color: rgba(255, 255, 255, 0.72);
+  padding: 3.5rem 0 1.5rem;
+}
+
+.footer-resort h2,
+.footer-resort h3 {
+  color: #ffffff;
+  font-family: var(--bs-body-font-family);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.footer-resort a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+}
+
+.footer-resort a:hover,
+.footer-resort a:focus {
+  color: var(--brand-accent);
+  text-decoration: underline;
+}
+
+.footer-resort address {
+  margin-bottom: 0;
+}
+
+.footer-rule {
+  border-color: rgba(255, 255, 255, 0.18);
+  margin: 2rem 0 1rem;
+}
+
+.footer-copy {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   9. Small screens
+   The hero gets shorter, the section padding tighter and the offer band is
+   padded less so it still fits inside a 360px viewport.
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .hero-slide {
+    min-height: 66vh;
+  }
+
+  .hero-copy h1 {
+    font-size: 2.2rem;
+  }
+
+  .section {
+    padding: 3rem 0;
+  }
+
+  .offer-band {
+    padding: 1.75rem;
+  }
+
+  .booking-panel {
+    padding: 1.25rem;
+  }
+}

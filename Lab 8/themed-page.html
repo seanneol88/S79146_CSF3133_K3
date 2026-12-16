@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Section 8.7 &mdash; Using a theme | Lab Module 8</title>
+  <meta name="description" content="Lab Module 8 demonstration page for section 8.7: Using a theme.">
+
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/demo.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+  <!-- Demonstration navigation, styled by css/demo.css -->
+  <div class="demo-bar py-2">
+    <div class="container d-flex flex-wrap align-items-center gap-3">
+      <span class="small text-uppercase fw-bold text-white-50">Lab Module 8</span>
+      <a class="" href="first-bootstrap.html">8.3 First Bootstrap page</a>
+      <a class="" href="responsive-image.html">8.4 Responsive images</a>
+      <a class="" href="typography.html">8.5 Typography</a>
+      <a class="" href="forms.html">8.6 Forms</a>
+      <a class="current" href="themed-page.html">8.7 Using a theme</a>
+      <a class="fw-bold text-white" href="index.html">FutureTech site &rarr;</a>
+    </div>
+  </div>
+
+  <main>
+    <header class="bg-white border-bottom py-4">
+      <div class="container">
+        <p class="text-uppercase text-secondary small fw-bold mb-1">Lab Module 8 &middot; Bootstrap</p>
+        <h1 class="display-6 fw-bold mb-2">Section 8.7: Using a theme</h1>
+        <p class="lead text-secondary mb-0">How a downloaded theme is structured, how the CDN links are replaced, and what a themed page looks like.</p>
+      </div>
+    </header>
+
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">Where the files go</h2>
+        <p class="text-secondary">
+          A downloaded theme is just a Bootstrap build plus a stylesheet and a script
+          of its own. Unzip it and keep the folders intact so the relative paths
+          inside the CSS keep working (Figure 8.1 in the handout):
+        </p>
+        <pre class="bg-light border rounded p-3 mb-0"><code>project/
+  css/
+    bootstrap.min.css
+    theme.css
+  js/
+    bootstrap.bundle.min.js
+    theme.js
+  assets/
+    fonts/
+    images/
+  index.html</code></pre>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">From CDN link to local files</h2>
+        <p class="text-secondary mb-2">The handout's before and after, in the <code>&lt;head&gt;</code>:</p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <p class="fw-bold mb-1">Before</p>
+            <pre class="bg-light border rounded p-3 mb-0"><code>&lt;link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"&gt;</code></pre>
+          </div>
+          <div class="col-md-6">
+            <p class="fw-bold mb-1">After</p>
+            <pre class="bg-light border rounded p-3 mb-0"><code>&lt;link rel="stylesheet" href="css/bootstrap.min.css"&gt;
+&lt;link rel="stylesheet" href="css/theme.css"&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">Customising the theme</h2>
+        <p class="text-secondary">
+          The handout recolours the theme by redefining Bootstrap's custom properties.
+          This site does the same, with the FutureTech indigo instead of orange:
+        </p>
+        <pre class="bg-light border rounded p-3 mb-3"><code>:root {
+  --bs-primary: #2b3da8;          /* the handout uses #ff5722 */
+  --bs-primary-rgb: 43, 61, 168;  /* the same colour, for rgba() */
+  --bs-link-color: #2b3da8;
+}</code></pre>
+        <p class="demo-note mb-0">
+          Both properties are needed: components read the hex value, while the
+          <code>.bg-primary</code> and <code>.text-primary</code> utilities read the
+          comma-separated <code>-rgb</code> triplet.
+        </p>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="container">
+        <h2 class="h3">A page running on the theme</h2>
+        <p class="demo-note">
+          Everything below is stock Bootstrap markup on top of
+          <code>css/bootstrap.min.css</code> + <code>css/theme.css</code>: no page level
+          styling at all.
+        </p>
+      </div>
+
+      <div class="bg-primary text-white text-center py-5 mt-3">
+        <div class="container py-3">
+          <h2 class="display-6 fw-bold mb-2">FutureTech Solutions</h2>
+          <p class="lead mb-0">Strategy, cloud and security for growing teams.</p>
+        </div>
+      </div>
+
+      <div class="container mt-5">
+        <div class="row align-items-center g-4">
+          <div class="col-md-6">
+            <h3 class="h2 fw-bold">A theme is only a starting point</h3>
+            <p class="text-secondary">
+              Flatly ships a dark slate primary colour and Lato. Changing two custom
+              properties, adding the logo and rewriting the copy is what turns a
+              template into a brand.
+            </p>
+            <ul class="list-unstyled text-secondary mb-4">
+              <li class="mb-1">Colours &mdash; <code>--bs-primary</code> and its RGB triplet</li>
+              <li class="mb-1">Typography &mdash; whichever family the theme loads</li>
+              <li class="mb-1">Components &mdash; buttons, cards, navbar as they already are</li>
+            </ul>
+            <a class="btn btn-primary" href="index.html">See the finished site</a>
+          </div>
+          <div class="col-md-6">
+            <img src="assets/images/about.jpg" class="img-fluid rounded" alt="A dashboard open on a laptop beside a printed chart">
+          </div>
+        </div>
+
+        <div class="row g-4 mt-4">
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h4 class="h5">Cards</h4>
+                <p class="text-secondary mb-0">Unchanged from the framework &mdash; only the colour of the links inside changes.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h4 class="h5">Buttons</h4>
+                <p class="text-secondary mb-2">The <code>.btn-primary</code> ramp follows the new colour.</p>
+                <button class="btn btn-primary btn-sm" type="button">Primary</button>
+                <button class="btn btn-outline-primary btn-sm" type="button">Outline</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h4 class="h5">Utilities</h4>
+                <p class="text-primary mb-0">.text-primary</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-top py-4 mt-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <p class="small text-secondary mb-0">CSF3133 &middot; Lab Module 8 &middot; Section 8.7</p>
+      <p class="small mb-0"><a href="index.html">FutureTech Solutions site</a></p>
+    </div>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

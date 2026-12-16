@@ -1,0 +1,404 @@
+/* ==========================================================================
+   FutureTech Solutions  -  css/theme.css
+   Lab Module 8, Lab Exercise 8
+
+   The base framework is the Bootswatch "Flatly" build of Bootstrap 5.3.3,
+   vendored in css/bootstrap.min.css so the site works without a CDN. This
+   sheet is the customisation layer on top of it: the FutureTech palette, the
+   logo, the hero banner, the cards and the small finishing touches that make
+   a stock theme look like our brand.
+
+   Load order matters: bootstrap.min.css first, theme.css second.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1.  Brand tokens
+   Bootstrap 5 reads most component colours from these custom properties, so
+   redefining the primary ramp here recolours links, utilities and states.
+   -------------------------------------------------------------------------- */
+:root {
+  --ft-indigo: #2b3da8;
+  --ft-indigo-dark: #1f2c7c;
+  --ft-cyan: #00b3a4;
+  --ft-ink: #121a40;
+  --ft-surface: #f5f7fc;
+  --ft-muted: #5b6480;
+
+  /* Bootstrap's own hooks */
+  --bs-primary: #2b3da8;
+  --bs-primary-rgb: 43, 61, 168;
+  --bs-link-color: #2b3da8;
+  --bs-link-color-rgb: 43, 61, 168;
+  --bs-link-hover-color: #1f2c7c;
+  --bs-link-hover-color-rgb: 31, 44, 124;
+  --bs-body-color: #1d2340;
+  --bs-body-bg: #ffffff;
+  --bs-border-color: #e2e6f2;
+}
+
+body {
+  /* Flatly already sets Lato; this keeps the fallback readable offline */
+  font-family: "Lato", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1d2340;
+  background: var(--ft-surface);
+}
+
+/* Flatly draws buttons from compiled values, so the primary buttons get their
+   own properties to sit on the brand colour. */
+.btn-primary {
+  --bs-btn-bg: var(--ft-indigo);
+  --bs-btn-border-color: var(--ft-indigo);
+  --bs-btn-hover-bg: var(--ft-indigo-dark);
+  --bs-btn-hover-border-color: var(--ft-indigo-dark);
+  --bs-btn-active-bg: var(--ft-indigo-dark);
+  --bs-btn-active-border-color: var(--ft-indigo-dark);
+  --bs-btn-focus-shadow-rgb: 43, 61, 168;
+  --bs-btn-disabled-bg: #8e97cb;
+  --bs-btn-disabled-border-color: #8e97cb;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--ft-indigo);
+  --bs-btn-border-color: var(--ft-indigo);
+  --bs-btn-hover-bg: var(--ft-indigo);
+  --bs-btn-hover-border-color: var(--ft-indigo);
+  --bs-btn-active-bg: var(--ft-indigo-dark);
+  --bs-btn-active-border-color: var(--ft-indigo-dark);
+}
+
+.btn-accent {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--ft-cyan);
+  --bs-btn-border-color: var(--ft-cyan);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #009186;
+  --bs-btn-hover-border-color: #009186;
+  --bs-btn-active-bg: #00847a;
+  --bs-btn-active-border-color: #00847a;
+}
+
+.text-accent {
+  color: var(--ft-cyan) !important;
+}
+
+.bg-surface {
+  background-color: var(--ft-surface) !important;
+}
+
+/* Icons are inline Bootstrap Icons SVGs that inherit the text colour.
+   Sizing them here keeps the markup free of width/height attributes. */
+.ft-icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+/* --------------------------------------------------------------------------
+   2.  Navigation
+   -------------------------------------------------------------------------- */
+.navbar-ft {
+  background-color: var(--ft-ink);
+}
+
+.navbar-ft .navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-size: 1.25rem;
+}
+
+.navbar-ft .nav-link {
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 500;
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+}
+
+.navbar-ft .nav-link:hover,
+.navbar-ft .nav-link:focus {
+  color: #ffffff;
+}
+
+.navbar-ft .nav-link.active {
+  color: #ffffff;
+  box-shadow: inset 0 -2px 0 var(--ft-cyan);
+}
+
+/* --------------------------------------------------------------------------
+   3.  Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  padding-block: 2.5rem 1.5rem;
+  color: #ffffff;
+  background-image: linear-gradient(120deg, rgba(18, 26, 64, 0.92) 0%,
+                                    rgba(43, 61, 168, 0.78) 55%,
+                                    rgba(0, 179, 164, 0.55) 100%),
+                    url("../assets/images/hero.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero h1 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.hero .lead {
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 38rem;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #b7f2ea;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* The stat strip under the hero */
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Interior page banners (About / Services / Contact) */
+.page-header {
+  background: linear-gradient(120deg, var(--ft-ink), var(--ft-indigo));
+  color: #ffffff;
+}
+
+.page-header .lead {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Closing call-to-action band */
+.cta-band {
+  background: linear-gradient(115deg, var(--ft-indigo) 0%, var(--ft-indigo-dark) 55%, #07998f 100%);
+}
+
+/* --------------------------------------------------------------------------
+   4.  Sections, headings and cards
+   -------------------------------------------------------------------------- */
+.section {
+  padding: 4.5rem 0;
+}
+
+.section-tight {
+  padding: 3rem 0;
+}
+
+.ft-eyebrow {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ft-cyan);
+}
+
+.ft-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ft-ink);
+}
+
+.ft-lead {
+  color: var(--ft-muted);
+  max-width: 42rem;
+}
+
+.card-ft {
+  height: 100%;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.9rem;
+  background: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-ft:hover {
+  transform: translateY(-4px);
+  border-color: rgba(43, 61, 168, 0.35);
+  box-shadow: 0 1rem 2rem rgba(18, 26, 64, 0.12);
+}
+
+.card-ft .card-body {
+  padding: 1.6rem;
+}
+
+/* Icon chip used on the service and value cards */
+.icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  border-radius: 0.8rem;
+  background: rgba(43, 61, 168, 0.1);
+  color: var(--ft-indigo);
+}
+
+.icon-chip svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.icon-chip.accent {
+  background: rgba(0, 179, 164, 0.12);
+  color: #00877d;
+}
+
+/* --------------------------------------------------------------------------
+   5.  Carousel (Bootstrap component, restyled)
+   -------------------------------------------------------------------------- */
+.carousel-ft .carousel-item img {
+  height: 420px;
+  object-fit: cover;
+}
+
+.carousel-ft .carousel-caption {
+  background: rgba(18, 26, 64, 0.72);
+  border-radius: 0.8rem;
+  padding: 1rem 1.25rem;
+  left: 1.5rem;
+  right: auto;
+  bottom: 1.5rem;
+  text-align: left;
+  max-width: 26rem;
+}
+
+.carousel-ft .carousel-caption h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.carousel-ft .carousel-caption p {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   6.  Accordion (Bootstrap component, restyled)
+   -------------------------------------------------------------------------- */
+.accordion-ft .accordion-button {
+  font-weight: 600;
+  color: var(--ft-ink);
+}
+
+.accordion-ft .accordion-button:not(.collapsed) {
+  color: var(--ft-indigo);
+  background: rgba(43, 61, 168, 0.07);
+  box-shadow: inset 0 -1px 0 var(--bs-border-color);
+}
+
+.accordion-ft .accordion-button:focus {
+  border-color: rgba(43, 61, 168, 0.35);
+  box-shadow: 0 0 0 0.2rem rgba(43, 61, 168, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   7.  Contact page
+   -------------------------------------------------------------------------- */
+.form-control:focus,
+.form-select:focus {
+  border-color: rgba(43, 61, 168, 0.6);
+  box-shadow: 0 0 0 0.2rem rgba(43, 61, 168, 0.15);
+}
+
+.contact-panel {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 1rem 2.5rem rgba(18, 26, 64, 0.08);
+}
+
+.contact-detail {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.contact-detail svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+  color: var(--ft-cyan);
+  flex: 0 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   8.  Footer and back-to-top
+   -------------------------------------------------------------------------- */
+.footer-ft {
+  background: var(--ft-ink);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.footer-ft a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+}
+
+.footer-ft a:hover,
+.footer-ft a:focus {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1030;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0.5rem 1.5rem rgba(18, 26, 64, 0.3);
+}
+
+.back-to-top.show {
+  display: inline-flex;
+}
+
+/* --------------------------------------------------------------------------
+   9.  Small-screen adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .section {
+    padding: 3rem 0;
+  }
+
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+
+  .carousel-ft .carousel-item img {
+    height: 300px;
+  }
+
+  .carousel-ft .carousel-caption {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    max-width: none;
+  }
+}

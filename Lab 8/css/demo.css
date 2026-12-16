@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Lab Module 8  -  css/demo.css
+   Chrome for the chapter demonstration pages (8.3 - 8.7). It styles the demo
+   bar, the section dividers and the small props those pages need; it is not
+   used by the FutureTech site itself.
+   ========================================================================== */
+
+body {
+  padding-bottom: 3rem;
+}
+
+/* Bar at the top of every demonstration page */
+.demo-bar {
+  background: #121a40;
+  color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 1035;
+}
+
+.demo-bar a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.demo-bar a:hover,
+.demo-bar a:focus {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.demo-bar a.current {
+  color: #8ff0e4;
+  font-weight: 700;
+}
+
+/* Each demonstration sits in its own band */
+.demo-section {
+  padding: 2.75rem 0;
+  border-bottom: 1px solid #e3e6ef;
+}
+
+.demo-section:last-of-type {
+  border-bottom: 0;
+}
+
+.demo-section > .container > h2 {
+  font-weight: 700;
+}
+
+/* Small caption under a demonstration */
+.demo-note {
+  color: #5b6480;
+  font-size: 0.9rem;
+}
+
+/* Dashed frame used to show how a component behaves inside a fixed width */
+.demo-box {
+  width: 320px;
+  max-width: 100%;
+  border: 2px dashed #adb5bd;
+  padding: 0.5rem;
+}
+
+/* A neutral surface so white components stay visible */
+.demo-surface {
+  background: #f1f3f5;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+/* 8.5.5  .text-truncate needs a width to truncate against. The handout writes
+   this inline as style="width:200px"; a class keeps the markup validator-clean. */
+.demo-truncate {
+  width: 200px;
+  background: #f1f3f5;
+}
+
+/* Swatches for the utility-colour demonstration in 8.5.4 */
+.demo-swatch {
+  border-radius: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Slightly smaller code samples inside the pages */
+.demo-page code {
+  color: #b02a37;
+}
+
+/* Narrow column used by the complete form example in 8.6.11 */
+.demo-narrow {
+  max-width: 26rem;
+}
